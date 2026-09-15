@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aaron Bell — Training Dashboard · Phase 2</title>
+<title>Aaron Bell — Training Dashboard · Taupō Build</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -21,7 +21,6 @@
   --red2:#ff4422;
   --swim:#2d8fe0;
   --strength:#22c55e;
-  --crossfit:#ef4444;
   --run:#a855f7;
   --upper:#f59e0b;
   --bike:#14b8a6;
@@ -30,207 +29,74 @@ html{font-size:16px}
 body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-height:100vh;overflow-x:hidden}
 
 /* HERO */
-.hero{
-  position:relative;
-  height:420px;
-  overflow:hidden;
-  background:#000;
-}
-.hero-img{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  object-fit:cover;object-position:center 25%;
-  opacity:0.55;
-  filter:contrast(1.15) saturate(0.8);
-}
-.hero-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(
-    to bottom,
-    rgba(6,6,6,0.1) 0%,
-    rgba(6,6,6,0.3) 40%,
-    rgba(6,6,6,0.92) 85%,
-    rgba(6,6,6,1) 100%
-  );
-}
-.hero-stripe{
-  position:absolute;
-  top:0;left:0;right:0;
-  height:4px;
-  background:var(--red);
-}
-.hero-content{
-  position:absolute;
-  bottom:0;left:0;right:0;
-  padding:0 20px 28px;
-}
-.hero-eyebrow{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:11px;font-weight:600;
-  letter-spacing:0.2em;text-transform:uppercase;
-  color:var(--red);margin-bottom:6px;
-}
-.hero-name{
-  font-family:"Bebas Neue",sans-serif;
-  font-size:64px;line-height:0.9;
-  letter-spacing:2px;color:var(--text);
-  text-transform:uppercase;
-}
+.hero{position:relative;min-height:230px;overflow:hidden;background:radial-gradient(circle at 15% 20%, #14211f 0%, #060606 60%);}
+.hero-stripe{position:absolute;top:0;left:0;right:0;height:4px;background:var(--red);}
+.hero-content{padding:28px 20px 24px;}
+.hero-eyebrow{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+.hero-name{font-family:"Bebas Neue",sans-serif;font-size:56px;line-height:0.9;letter-spacing:2px;color:var(--text);text-transform:uppercase;}
 .hero-name span{color:var(--red);}
-.hero-tagline{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:14px;font-weight:300;letter-spacing:0.08em;
-  color:rgba(245,242,235,0.5);margin-top:8px;
-  text-transform:uppercase;
-}
-.hero-chips{
-  display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;
-}
-.hero-chip{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:10px;font-weight:600;letter-spacing:0.1em;
-  text-transform:uppercase;
-  background:rgba(255,255,255,0.06);
-  border:0.5px solid rgba(255,255,255,0.12);
-  padding:3px 10px;border-radius:2px;
-  color:rgba(245,242,235,0.6);
-}
+.hero-tagline{font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:300;letter-spacing:0.08em;color:rgba(245,242,235,0.5);margin-top:8px;text-transform:uppercase;}
+.hero-chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.hero-chip{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.12);padding:3px 10px;border-radius:2px;color:rgba(245,242,235,0.6);}
 
 /* APP */
 .app{max-width:680px;margin:0 auto;padding:0 20px 60px;}
 
+/* ZONES STRIP */
+.zones-wrap{margin:20px 0;background:var(--surface);border:0.5px solid var(--border);border-top:2px solid var(--bike);padding:14px 16px;}
+.zones-title{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--bike);margin-bottom:10px;}
+.zones-table{width:100%;border-collapse:collapse;font-size:11px;}
+.zones-table td{padding:4px 4px;border-bottom:0.5px solid var(--border);color:#aaa9a0;}
+.zones-table td:first-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:0.05em;color:var(--text);width:20%;}
+.zones-table tr:last-child td{border-bottom:none;}
+.race-target{margin-top:10px;font-size:11px;color:var(--muted);border-left:2px solid var(--red);padding-left:8px;line-height:1.6;}
+.race-target strong{color:var(--red);}
+
 /* WEEK NAV */
-.week-nav{
-  display:flex;align-items:center;
-  background:var(--surface);
-  border:0.5px solid var(--border2);
-  border-top:2px solid var(--red);
-  margin:24px 0 16px;
-}
-.nav-btn{
-  background:none;border:none;
-  color:var(--muted);font-size:22px;
-  padding:12px 18px;cursor:pointer;
-  font-family:"DM Mono",monospace;
-  transition:color 0.15s, background 0.15s;
-}
+.week-nav{display:flex;align-items:center;background:var(--surface);border:0.5px solid var(--border2);border-top:2px solid var(--red);margin:24px 0 16px;}
+.nav-btn{background:none;border:none;color:var(--muted);font-size:22px;padding:12px 18px;cursor:pointer;font-family:"DM Mono",monospace;transition:color 0.15s, background 0.15s;}
 .nav-btn:hover{color:var(--text);background:var(--surface2);}
 .nav-btn:disabled{opacity:0.2;cursor:default;}
 .week-info{flex:1;text-align:center;padding:10px 0;}
-.week-number{
-  font-family:"Bebas Neue",sans-serif;
-  font-size:22px;letter-spacing:2px;color:var(--text);
-}
+.week-number{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:2px;color:var(--text);}
 .week-dates{font-size:10px;color:var(--muted);margin-top:1px;letter-spacing:0.06em;}
 
 /* PROGRESS */
 .progress-wrap{margin-bottom:20px;}
-.progress-labels{
-  display:flex;justify-content:space-between;
-  font-size:10px;color:var(--muted);
-  text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;
-}
+.progress-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
 .progress-track{height:3px;background:var(--faint);}
-.progress-bar{
-  height:100%;background:var(--red);
-  transition:width 0.5s cubic-bezier(0.4,0,0.2,1);
-}
+.progress-bar{height:100%;background:var(--red);transition:width 0.5s cubic-bezier(0.4,0,0.2,1);}
 
 /* FOCUS */
-.week-focus{
-  border-left:3px solid var(--red);
-  padding:12px 16px;
-  background:var(--surface2);
-  margin-bottom:24px;
-  font-size:12px;color:#aaa9a0;line-height:1.7;
-}
-.week-focus strong{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:12px;font-weight:700;letter-spacing:0.06em;
-  text-transform:uppercase;color:var(--red);
-}
+.week-focus{border-left:3px solid var(--red);padding:12px 16px;background:var(--surface2);margin-bottom:24px;font-size:12px;color:#aaa9a0;line-height:1.7;}
+.week-focus strong{font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--red);}
 
 /* SECTION LABEL */
-.section-label{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:11px;font-weight:700;letter-spacing:0.15em;
-  text-transform:uppercase;color:var(--muted);
-  margin-bottom:10px;
-}
+.section-label{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
 
 /* SESSIONS */
 .sessions{display:flex;flex-direction:column;gap:6px;margin-bottom:28px;}
-.session-card{
-  background:var(--surface);
-  border:0.5px solid var(--border);
-  border-left:3px solid transparent;
-  padding:12px 14px;
-  display:flex;align-items:flex-start;gap:12px;
-  cursor:pointer;
-  transition:border-color 0.2s,background 0.2s,transform 0.1s;
-  -webkit-tap-highlight-color:transparent;
-}
+.session-card{background:var(--surface);border:0.5px solid var(--border);border-left:3px solid transparent;padding:12px 14px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:border-color 0.2s,background 0.2s,transform 0.1s;-webkit-tap-highlight-color:transparent;}
 .session-card:hover{border-color:var(--border2);background:var(--surface2);}
 .session-card:active{transform:scale(0.99);}
-.session-card.done{
-  background:rgba(34,197,94,0.07);
-  border-left-color:var(--strength);
-  border-color:rgba(34,197,94,0.2);
-}
+.session-card.done{background:rgba(34,197,94,0.07);border-left-color:var(--strength);border-color:rgba(34,197,94,0.2);}
 .session-card.is-rest{opacity:0.3;cursor:default;pointer-events:none;}
-.session-card.is-today{
-  border-left-color:var(--red);
-  border-color:rgba(232,55,26,0.3);
-  background:rgba(232,55,26,0.04);
-}
+.session-card.is-today{border-left-color:var(--red);border-color:rgba(232,55,26,0.3);background:rgba(232,55,26,0.04);}
 .day-col{min-width:40px;flex-shrink:0;}
-.day-name{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:10px;font-weight:600;letter-spacing:0.1em;
-  text-transform:uppercase;color:var(--muted);
-}
-.day-num{
-  font-family:"Bebas Neue",sans-serif;
-  font-size:26px;color:var(--text);line-height:1;margin-top:1px;
-}
+.day-name{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+.day-num{font-family:"Bebas Neue",sans-serif;font-size:26px;color:var(--text);line-height:1;margin-top:1px;}
 .session-card.is-today .day-num{color:var(--red);}
 .session-body{flex:1;min-width:0;}
 .session-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;}
-.type-badge{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:10px;font-weight:700;letter-spacing:0.1em;
-  text-transform:uppercase;padding:2px 8px;
-}
-.session-name{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:15px;font-weight:700;letter-spacing:0.04em;
-  text-transform:uppercase;color:var(--text);
-}
-.today-tag{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:10px;font-weight:700;letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--red);background:rgba(232,55,26,0.12);
-  padding:2px 8px;
-}
+.type-badge{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;}
+.session-name{font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);}
+.today-tag{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);background:rgba(232,55,26,0.12);padding:2px 8px;}
 .session-focus-text{font-size:11px;color:var(--muted);line-height:1.55;}
-.session-duration{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:11px;font-weight:400;letter-spacing:0.04em;
-  color:var(--faint);margin-top:4px;text-transform:uppercase;
-}
+.session-duration{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:400;letter-spacing:0.04em;color:var(--faint);margin-top:4px;text-transform:uppercase;}
 .check-col{display:flex;align-items:flex-start;padding-top:2px;flex-shrink:0;}
-.check-btn{
-  width:26px;height:26px;
-  border:1.5px solid var(--faint);
-  background:none;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:all 0.2s;font-size:13px;color:transparent;
-}
+.check-btn{width:26px;height:26px;border:1.5px solid var(--faint);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-size:13px;color:transparent;}
 .check-btn:hover{border-color:var(--strength);}
-.session-card.done .check-btn{
-  background:var(--strength);border-color:var(--strength);color:#000;
-}
+.session-card.done .check-btn{background:var(--strength);border-color:var(--strength);color:#000;}
 
 /* DIVIDER */
 .divider{border:none;border-top:0.5px solid var(--border);margin:24px 0;}
@@ -239,155 +105,87 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 .metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
 .metric-card{background:var(--surface);border:0.5px solid var(--border);border-top:2px solid var(--surface3);padding:14px;}
 .metric-card.pb{border-top-color:var(--red);}
-.metric-label{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:10px;font-weight:700;letter-spacing:0.12em;
-  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
-}
-.metric-input{
-  background:none;border:none;
-  border-bottom:1px solid var(--faint);
-  color:var(--text);font-family:"Bebas Neue",sans-serif;
-  font-size:28px;letter-spacing:1px;
-  width:100%;padding:0 0 4px;outline:none;
-  transition:border-color 0.2s;
-}
+.metric-card.readout{border-top-color:var(--bike);}
+.metric-label{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.metric-input{background:none;border:none;border-bottom:1px solid var(--faint);color:var(--text);font-family:"Bebas Neue",sans-serif;font-size:28px;letter-spacing:1px;width:100%;padding:0 0 4px;outline:none;transition:border-color 0.2s;}
 .metric-input:focus{border-bottom-color:var(--red);}
 .metric-input::placeholder{color:var(--faint);}
-.metric-unit{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:10px;letter-spacing:0.06em;
-  text-transform:uppercase;color:var(--faint);margin-top:5px;
-}
+.metric-readout{border-bottom:1px solid var(--faint);color:var(--bike);font-family:"Bebas Neue",sans-serif;font-size:28px;letter-spacing:1px;width:100%;padding:0 0 4px;min-height:36px;}
+.metric-unit{font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--faint);margin-top:5px;}
 
 /* QL */
 .ql-wrap{margin-bottom:20px;}
 .ql-buttons{display:flex;gap:6px;}
-.ql-btn{
-  flex:1;background:var(--surface);
-  border:0.5px solid var(--border);
-  padding:10px 6px;
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:12px;font-weight:700;letter-spacing:0.08em;
-  text-transform:uppercase;
-  color:var(--muted);cursor:pointer;text-align:center;
-  transition:all 0.2s;
-}
+.ql-btn{flex:1;background:var(--surface);border:0.5px solid var(--border);padding:10px 6px;font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;text-align:center;transition:all 0.2s;}
 .ql-btn:hover{border-color:var(--border2);color:var(--text);}
 .ql-btn.green{background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.4);color:var(--strength);}
 .ql-btn.amber{background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.4);color:var(--upper);}
-.ql-btn.red  {background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.4);color:var(--crossfit);}
+.ql-btn.red{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.4);color:#ef4444;}
 
 /* NOTES */
 .notes-wrap{margin-bottom:28px;}
-.notes-input{
-  width:100%;background:var(--surface);
-  border:0.5px solid var(--border);
-  padding:12px 14px;
-  color:var(--text);font-family:"DM Mono",monospace;
-  font-size:11px;resize:none;outline:none;
-  min-height:72px;line-height:1.65;
-  transition:border-color 0.2s;
-}
+.notes-input{width:100%;background:var(--surface);border:0.5px solid var(--border);padding:12px 14px;color:var(--text);font-family:"DM Mono",monospace;font-size:11px;resize:none;outline:none;min-height:72px;line-height:1.65;transition:border-color 0.2s;}
 .notes-input:focus{border-color:var(--red);}
 .notes-input::placeholder{color:var(--faint);}
 
 /* HISTORY */
 .history-wrap{margin-bottom:28px;}
-.history-label{
-  display:flex;justify-content:space-between;
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:10px;font-weight:600;letter-spacing:0.08em;
-  text-transform:uppercase;color:var(--faint);margin-bottom:6px;
-}
-.history-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;}
-.history-cell{
-  aspect-ratio:1;background:var(--surface2);
-  transition:background 0.2s;
-}
+.history-label{display:flex;justify-content:space-between;font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+.history-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;}
+.history-cell{aspect-ratio:1;background:var(--surface2);transition:background 0.2s;cursor:pointer;}
 .history-cell.has-data{background:rgba(61,157,232,0.3);}
 .history-cell.full{background:var(--strength);}
 .history-cell.current{outline:2px solid var(--red);outline-offset:1px;}
 
 /* FOOTER */
 .footer-links{display:flex;gap:8px;flex-wrap:wrap;}
-.footer-btn{
-  flex:1;min-width:140px;background:none;
-  border:0.5px solid var(--border2);
-  padding:11px 12px;
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:12px;font-weight:700;letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--muted);cursor:pointer;text-align:center;
-  transition:all 0.2s;text-decoration:none;display:block;
-}
+.footer-btn{flex:1;min-width:140px;background:none;border:0.5px solid var(--border2);padding:11px 12px;font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;text-align:center;transition:all 0.2s;text-decoration:none;display:block;}
 .footer-btn:hover{color:var(--text);border-color:rgba(255,255,255,0.2);}
 .footer-btn.primary{border-color:var(--red);color:var(--red);}
 .footer-btn.primary:hover{background:rgba(232,55,26,0.08);}
+
+.status-line{font-size:10px;color:var(--faint);text-align:right;margin-top:18px;letter-spacing:0.06em;text-transform:uppercase;}
+.status-line.err{color:var(--red);}
 
 ::-webkit-scrollbar{width:3px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--faint);}
 
 /* WARMUP COOLDOWN PANELS */
-.wc-toggle { display:flex; gap:6px; margin-top:8px; }
-.wc-btn {
-  flex:1; background:none; border:0.5px solid var(--border);
-  padding:6px 8px; font-family:"Barlow Condensed",sans-serif;
-  font-size:11px; font-weight:700; letter-spacing:0.08em;
-  text-transform:uppercase; color:var(--muted); cursor:pointer;
-  transition:all 0.2s; text-align:center;
-}
-.wc-btn:hover { border-color:var(--border2); color:var(--text); }
-.wc-btn.warmup:hover { border-color:var(--upper); color:var(--upper); }
-.wc-btn.cooldown:hover { border-color:var(--swim); color:var(--swim); }
-.wc-btn.active-warmup { border-color:var(--upper); color:var(--upper); background:rgba(240,165,0,0.08); }
-.wc-btn.active-cooldown { border-color:var(--swim); color:var(--swim); background:rgba(45,143,224,0.08); }
-.wc-panel {
-  display:none; margin-top:8px;
-  background:var(--surface2); border:0.5px solid var(--border2);
-  padding:12px 14px;
-}
-.wc-panel.open { display:block; }
-.wc-panel-title {
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:11px; font-weight:700; letter-spacing:0.1em;
-  text-transform:uppercase; margin-bottom:10px;
-}
-.wc-panel-title.warmup { color:var(--upper); }
-.wc-panel-title.cooldown { color:var(--swim); }
-.wc-phase { margin-bottom:10px; }
-.wc-phase-header {
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:10px; font-weight:700; letter-spacing:0.08em;
-  text-transform:uppercase; color:var(--muted);
-  margin-bottom:4px; border-bottom:0.5px solid var(--border);
-  padding-bottom:3px;
-}
-.wc-phase-time { color:var(--red); }
-.wc-item { font-size:11px; color:#aaa9a0; line-height:1.6; padding:2px 0; }
-.wc-item strong { color:var(--text); font-weight:500; }
-.wc-note {
-  font-size:10px; color:var(--muted); border-left:2px solid var(--red);
-  padding-left:8px; margin-top:8px; line-height:1.6; font-style:italic;
-}
+.wc-toggle{display:flex;gap:6px;margin-top:8px;}
+.wc-btn{flex:1;background:none;border:0.5px solid var(--border);padding:6px 8px;font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all 0.2s;text-align:center;}
+.wc-btn:hover{border-color:var(--border2);color:var(--text);}
+.wc-btn.warmup:hover{border-color:var(--upper);color:var(--upper);}
+.wc-btn.cooldown:hover{border-color:var(--swim);color:var(--swim);}
+.wc-btn.active-warmup{border-color:var(--upper);color:var(--upper);background:rgba(240,165,0,0.08);}
+.wc-btn.active-cooldown{border-color:var(--swim);color:var(--swim);background:rgba(45,143,224,0.08);}
+.wc-panel{display:none;margin-top:8px;background:var(--surface2);border:0.5px solid var(--border2);padding:12px 14px;}
+.wc-panel.open{display:block;}
+.wc-panel-title{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
+.wc-panel-title.warmup{color:var(--upper);}
+.wc-panel-title.cooldown{color:var(--swim);}
+.wc-phase{margin-bottom:10px;}
+.wc-phase-header{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;border-bottom:0.5px solid var(--border);padding-bottom:3px;}
+.wc-phase-time{color:var(--red);}
+.wc-item{font-size:11px;color:#aaa9a0;line-height:1.6;padding:2px 0;}
+.wc-item strong{color:var(--text);font-weight:500;}
+.wc-note{font-size:10px;color:var(--muted);border-left:2px solid var(--red);padding-left:8px;margin-top:8px;line-height:1.6;font-style:italic;}
 
+@media (max-width:400px){ .hero-name{font-size:44px;} }
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <img class="hero-img" src="KEEP-YOUR-EXISTING-BASE64-IMAGE-HERE" alt="Aaron Bell competing">
-  <div class="hero-overlay"></div>
   <div class="hero-stripe"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Phase 2 · Aerobic + Bike Base · Jun – Sep 2026</div>
+    <div class="hero-eyebrow">Phase 3 · Taupō Race Build · Sep – Nov 2026</div>
     <div class="hero-name">Aaron <span>Bell</span></div>
-    <div class="hero-tagline">Taupō Cycle Challenge · 10km Run · 750m Swim</div>
+    <div class="hero-tagline">Lake Taupō Cycle Challenge · Round the Lake · 168km</div>
     <div class="hero-chips">
       <span class="hero-chip">5 sessions / week</span>
       <span class="hero-chip">Taupō · 28 Nov 2026</span>
-      <span class="hero-chip">160km · target 6–8hrs</span>
+      <span class="hero-chip">168km · target 7:00 / 24km/h</span>
       <span class="hero-chip">Highland Park, Auckland</span>
     </div>
   </div>
@@ -395,10 +193,22 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 
 <div class="app">
 
+  <div class="zones-wrap">
+    <div class="zones-title">Numbers to ride/run by</div>
+    <table class="zones-table">
+      <tr><td>Z1</td><td>&lt;115bpm</td><td>&lt;20km/h</td><td>Recovery</td></tr>
+      <tr><td>Z2</td><td>115&ndash;134bpm</td><td>22&ndash;25km/h</td><td>Endurance &mdash; bulk of long rides</td></tr>
+      <tr><td>Z3</td><td>135&ndash;154bpm</td><td>26&ndash;28km/h</td><td>Tempo</td></tr>
+      <tr><td>Z4</td><td>155&ndash;173bpm</td><td>29&ndash;32km/h</td><td>Threshold / Sweet Spot</td></tr>
+      <tr><td>Z5</td><td>174+bpm</td><td>feel/RPE</td><td>VO2max &mdash; too short for speed to settle</td></tr>
+    </table>
+    <div class="race-target"><strong>Race day:</strong> 168km at 24km/h avg = 7:00 finish. HR under 150bpm through the first 100km, drift into Z3/Z4 in the final 30&ndash;40km if the legs are good. 8:00 (21km/h) is the floor if the day goes wrong.</div>
+  </div>
+
   <div class="week-nav">
     <button class="nav-btn" id="prevBtn" onclick="changeWeek(-1)">&#8249;</button>
     <div class="week-info">
-      <div class="week-number" id="weekNum">WEEK 1 OF 12</div>
+      <div class="week-number" id="weekNum">WEEK 1 OF 11</div>
       <div class="week-dates" id="weekDates"></div>
     </div>
     <button class="nav-btn" id="nextBtn" onclick="changeWeek(1)">&#8250;</button>
@@ -406,8 +216,8 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 
   <div class="progress-wrap">
     <div class="progress-labels">
-      <span>Phase 2 progress</span>
-      <span id="progressLabel">0 of 12 weeks</span>
+      <span>Taupō build progress</span>
+      <span id="progressLabel">0 of 11 weeks</span>
     </div>
     <div class="progress-track"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
   </div>
@@ -422,24 +232,34 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
   <div class="section-label">Weekly metrics</div>
   <div class="metrics-grid">
     <div class="metric-card">
-      <div class="metric-label">Swim Swolf</div>
+      <div class="metric-label">Swim SWOLF</div>
       <input class="metric-input" id="m-swolf" type="number" placeholder="&#8212;" oninput="saveMeta('swolf',this.value)">
       <div class="metric-unit">Lower = more efficient</div>
     </div>
     <div class="metric-card">
-      <div class="metric-label">Run / Bike</div>
-      <input class="metric-input" id="m-run" type="number" placeholder="&#8212;" oninput="saveMeta('run',this.value)">
-      <div class="metric-unit">km this week &middot; whichever Sat was</div>
+      <div class="metric-label">Sat ride</div>
+      <input class="metric-input" id="m-km" type="number" step="0.5" placeholder="&#8212;" oninput="saveMeta('km',this.value);calcSpeed();">
+      <div class="metric-unit">km actual</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Ride time</div>
+      <input class="metric-input" id="m-time" type="text" placeholder="h:mm" oninput="saveMeta('time',this.value);calcSpeed();">
+      <div class="metric-unit">e.g. 3:45</div>
+    </div>
+    <div class="metric-card readout">
+      <div class="metric-label">Avg speed</div>
+      <div class="metric-readout" id="m-speed">&#8212;</div>
+      <div class="metric-unit" id="m-speed-target">target &#8212;</div>
     </div>
     <div class="metric-card pb">
       <div class="metric-label">Front squat</div>
       <input class="metric-input" id="m-squat" type="number" placeholder="80" oninput="saveMeta('squat',this.value)">
-      <div class="metric-unit">kg &middot; re-entry, target 107.5kg by W12</div>
+      <div class="metric-unit">kg &middot; Thu top set</div>
     </div>
     <div class="metric-card pb">
       <div class="metric-label">Bench press</div>
-      <input class="metric-input" id="m-press" type="number" placeholder="35" oninput="saveMeta('press',this.value)">
-      <div class="metric-unit">kg &middot; top set, target 43kg by W12</div>
+      <input class="metric-input" id="m-press" type="number" placeholder="30" oninput="saveMeta('press',this.value)">
+      <div class="metric-unit">kg &middot; Fri top set</div>
     </div>
   </div>
 
@@ -450,20 +270,20 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
     <div class="ql-buttons">
       <button class="ql-btn" id="ql-green" onclick="setQL('green')">All good</button>
       <button class="ql-btn" id="ql-amber" onclick="setQL('amber')">Tight</button>
-      <button class="ql-btn" id="ql-red"   onclick="setQL('red')">Reduce volume</button>
+      <button class="ql-btn" id="ql-red" onclick="setQL('red')">Reduce volume</button>
     </div>
   </div>
 
   <div class="notes-wrap">
     <div class="section-label">Week notes</div>
-    <textarea class="notes-input" id="weekNotes" placeholder="How did the week feel? PBs, observations, anything to flag..." oninput="saveMeta('notes',this.value)"></textarea>
+    <textarea class="notes-input" id="weekNotes" placeholder="How did the week feel? PBs, gut, anything to flag..." oninput="saveMeta('notes',this.value)"></textarea>
   </div>
 
   <hr class="divider">
 
   <div class="history-wrap">
-    <div class="section-label">12-week progress</div>
-    <div class="history-label"><span>Week 1</span><span>Week 12</span></div>
+    <div class="section-label">11-week progress</div>
+    <div class="history-label"><span>Week 1</span><span>Race &mdash; 28 Nov</span></div>
     <div class="history-grid" id="historyGrid"></div>
   </div>
 
@@ -476,146 +296,182 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
     <button class="footer-btn" onclick="exportData()">Export My Data &#8595;</button>
   </div>
 
+  <div class="status-line" id="statusLine">loading&hellip;</div>
+
 </div>
 
 <script>
-const START_DATE=new Date("2026-06-29");
+const START_DATE = new Date("2026-09-14");
+const TOTAL_WEEKS = 11;
+const STORAGE_KEY = "taupo-build-weeks";
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
 const TYPE_COLORS={
   swim:    {bg:"rgba(45,143,224,0.15)",text:"#2d8fe0"},
   upper:   {bg:"rgba(245,158,11,0.15)",text:"#f59e0b"},
-  crossfit:{bg:"rgba(239,68,68,0.15)", text:"#ef4444"},
-  run:     {bg:"rgba(168,85,247,0.15)",text:"#a855f7"},
   strength:{bg:"rgba(34,197,94,0.15)", text:"#22c55e"},
+  run:     {bg:"rgba(168,85,247,0.15)",text:"#a855f7"},
   bike:    {bg:"rgba(20,184,166,0.15)", text:"#14b8a6"},
   rest:    {bg:"transparent",          text:"#444440"},
 };
-// Weekly structure: Mon CrossFit, Tue Swim, Wed Upper, Thu Lower, Fri rest, Sat Run/Bike, Sun rest.
-// Strength progression uses RPE autoregulation, not fixed weekly jumps: top set RPE<=7 -> +2.5kg
-// next week, RPE 8 -> repeat, RPE 9-10 or QL discomfort -> -10% and hold. Specific weights are only
-// written into a given week below where they're a genuine fixed point (week 1 start, deload weeks,
-// week 12 target) -- everything else runs on the rule, applied to whatever you actually lifted.
-const SESSIONS=[
-  {offset:0,type:"crossfit",name:"CrossFit",            focus:"Full WOD &middot; full intensity &middot; log your score. First thing to ease off in peak bike-volume weeks (flagged below) if Saturday's ride left the legs cooked.", duration:"60&ndash;75 min"},
-  {offset:1,type:"swim",    name:"Pool swim",           focus:"Keep following your existing six-month plan's set distances toward 750m unbroken. 200m warm-up &rarr; 200&ndash;300m bilateral drills (pull buoy only as a top-up <em>after</em> unassisted work) &rarr; main set per plan &rarr; 100&ndash;200m cool-down.", duration:"45&ndash;55 min"},
-  {offset:2,type:"upper",   name:"Upper body strength", focus:"Bench press &middot; weighted pull-up &middot; single-arm DB row &middot; face pull &middot; Y-T-W raise &middot; tricep pushdown. Sets/reps: bench &amp; row 4x8, pull-up 4x6, face pull &amp; YTW 3x15, tricep 3x12. RPE rule: top set RPE&le;7 &rarr; +2.5kg next week. RPE8 &rarr; repeat. RPE9&ndash;10 or QL discomfort &rarr; -10%, hold.", duration:"55&ndash;65 min"},
-  {offset:3,type:"strength",name:"Lower body strength", focus:"Front squat &middot; split squat (unilateral, light&ndash;moderate, no PB attempts this block) &middot; RDL &middot; bilateral glute drive machine. Sets/reps: front squat &amp; RDL 3x6, split squat 3x10/side. Same RPE rule as upper &mdash; this lift restarts conservative post-QL-flare, so let RPE drive it, not the calendar.", duration:"55&ndash;65 min"},
-  {offset:4,type:"rest",    name:"Rest",                focus:"Recovery.",  duration:""},
-  {offset:5,type:"run",     name:"Zone 2 run",          focus:"Easy aerobic &middot; HR 130&ndash;145 bpm &middot; conversational pace &middot; log distance and avg HR.", duration:"45&ndash;60 min"},
-  {offset:6,type:"rest",    name:"Rest",                focus:"Recovery.",  duration:""},
-];
-const WEEK_FOCUS=[
-  "Run reintroduction begins &mdash; first test since the QL settled back to green. 5km easy, watch the back for 48hrs after. Strength restarts conservative from your last logged weights, on the RPE rule below.",
-  "Only progress the run if week 1 stayed completely clean. 6&ndash;7km easy.",
-  "8km easy if weeks 1&ndash;2 were clean. Strength keeps running on the RPE rule.",
-  "Deload week. Lighter strength and CrossFit. 10km easy run &mdash; if this and the last 3 weeks are all clean, the run is confirmed cleared and bike volume starts next week.",
-  "Bike volume begins. 30km easy, HR 130&ndash;145. No fuelling needed at this length yet.",
-  "45km bike. First carb test: rice cakes only, from the 60min mark &mdash; one variable, conservative dose, see how the gut responds.",
-  "Run maintenance week &mdash; 9km easy, keeping the run legs alive while bike volume builds around it.",
-  "Deload week. Easy 35km recovery spin, strength and CrossFit both back 10&ndash;15%.",
-  "55km bike &mdash; first ride past the 2.5hr carb-training threshold. Carb test 2: add banana alongside the rice cakes.",
-  "Run benchmark &mdash; 10km check-in before bike volume ramps again toward Taup&omacr;.",
-  "70km bike. Carb test 3: add a low-fat gel as a third rotating option.",
-  "85km bike &mdash; full fuelling rotation rehearsal. Phase 2 complete: Phase 3 picks up here, building toward a ~140km peak ride before the 28 Nov race.",
-];
-const OVERRIDES={
-  1:{2:{focus:"Starting weights from your last logged session: Bench 35kg x8x4 &middot; Pull-up +21kg x6x4 &middot; Row 39kg x8x4 &middot; Face pull 23kg x15x3 &middot; Tricep 25kg x12x3 &middot; YTW 4kg x15x3. Apply the RPE rule from week 2 onward."},
-     3:{focus:"Conservative re-entry weights: Front squat 80kg x6x3 &middot; Split squat 15kg db x10x3/side &middot; RDL 70kg x8x3 &middot; Glute drive bilateral, moderate by feel."},
-     5:{focus:"5km, easy, HR 130&ndash;145. This is the test &mdash; watch the QL for 48hrs after."}},
-  2:{5:{focus:"6&ndash;7km, easy, HR 130&ndash;145 &mdash; only if week 1 stayed clean."}},
-  3:{5:{focus:"8km, easy, HR 130&ndash;145."}},
-  4:{0:{focus:"Lighter/shorter &mdash; ease off intensity this week."},
-     2:{focus:"Deload: Bench 30kg x8x3 &middot; Pull-up +15kg x8x3 &middot; Row 32kg x10x3 &middot; Face pull 18kg x15x2 &middot; Tricep 18kg x12x2 &middot; YTW 3kg x15x2."},
-     3:{focus:"Deload: Front squat 65kg x8x2 &middot; Split squat 12kg x10x2/side &middot; RDL 60kg x10x2 &middot; Glute drive bilateral, light."},
-     5:{focus:"10km, easy, HR 130&ndash;145 &mdash; confirmation run. If this + the last 3 weeks are clean, run is cleared and bike volume starts next week."}},
-  5:{5:{type:"bike",name:"Zone 2 bike",focus:"30km, easy, HR 130&ndash;145 &mdash; first build ride, no fuelling needed at this length.",duration:"~1hr30"}},
-  6:{5:{type:"bike",name:"Zone 2 bike",focus:"45km, easy, HR 130&ndash;145 &mdash; carb test 1: rice cakes only, from the 60min mark. Single source, conservative dose &mdash; watch how the gut responds before adding anything else.",duration:"~2hr15"}},
-  7:{5:{focus:"9km, easy/steady, HR 130&ndash;145 &mdash; maintenance week while bike volume builds around it."}},
-  8:{0:{focus:"Lighter/shorter."},
-     2:{focus:"Deload: Bench 32kg x8x3 &middot; Pull-up +17kg x8x3 &middot; Row 34kg x10x3 &middot; Face pull 19kg x15x2 &middot; Tricep 20kg x12x2 &middot; YTW 3.5kg x15x2."},
-     3:{focus:"Deload: Front squat 70kg x8x2 &middot; Split squat 14kg x10x2/side &middot; RDL 65kg x10x2 &middot; Glute drive bilateral, light."},
-     5:{type:"bike",name:"Zone 2 bike",focus:"35km, easy recovery spin, HR below 140.",duration:"~1hr45"}},
-  9:{5:{type:"bike",name:"Zone 2 bike",focus:"55km, easy, HR 130&ndash;145 &mdash; first ride past 2.5hrs. Carb test 2: rice cake + banana alternating &mdash; building toward multiple-transportable-carb fuelling rather than one sugar source.",duration:"~2hr45"}},
-  10:{5:{focus:"10km, HR 130&ndash;145 &mdash; benchmark check-in before bike volume ramps again."}},
-  11:{5:{type:"bike",name:"Zone 2 bike",focus:"70km, easy, HR 130&ndash;145 &mdash; carb test 3: add a low-fat gel as a third rotating option alongside rice cake and banana.",duration:"~3hr30"}},
-  12:{2:{focus:"Bench 43kg x8x4 &middot; Pull-up +29kg x6x4 &middot; Row 47kg x8x4 &middot; Face pull 27kg x15x3 &middot; Tricep 33kg x12x3 &middot; YTW 7kg x15x3 &mdash; an illustrative target if RPE has tracked &le;7 most weeks, not a guarantee."},
-      3:{focus:"Front squat 107.5kg x6x3 &mdash; only attempt if pain-free the last 3 weeks straight, this matches your pre-flare max &middot; Split squat 23kg x10x3/side &middot; RDL 97.5kg x8x3."},
-      5:{type:"bike",name:"Zone 2 bike",focus:"85km, easy, HR 130&ndash;145 &mdash; full fuelling rotation rehearsal: rice cake &rarr; banana &rarr; gel, repeating. This becomes your race-day plan if it sits well.",duration:"~4hr15"}},
-};
-const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-let currentWeek=1;
-function key(w){return"ab2_w"+w;}
-function load(w){try{return JSON.parse(localStorage.getItem(key(w))||"{}");}catch(e){return{};}}
-function save(w,d){try{localStorage.setItem(key(w),JSON.stringify(d));}catch(e){}}
 
-function csvEscape(v){
-  v=(v===undefined||v===null)?"":String(v);
-  if(/[",\n\r]/.test(v)){v='"'+v.replace(/"/g,'""')+'"';}
-  return v;
-}
-function exportData(){
-  const headers=["Week","Start Date","End Date","Mon CrossFit Done","Tue Swim Done","Wed Upper Strength Done","Thu Lower Strength Done","Sat Run/Bike Done","QL Status","Swolf","Run/Bike (km)","Front Squat (kg)","Bench (kg)","Week Notes"];
-  const rows=[headers];
-  for(let w=1;w<=12;w++){
-    const data=load(w);
-    const ws=weekStart(w);const we=new Date(ws);we.setDate(we.getDate()+6);
-    rows.push([
-      w,
-      fmt(ws)+" 2026",
-      fmt(we)+" 2026",
-      data["done_0"]?"Yes":"No",
-      data["done_1"]?"Yes":"No",
-      data["done_2"]?"Yes":"No",
-      data["done_3"]?"Yes":"No",
-      data["done_5"]?"Yes":"No",
-      data.ql||"",
-      data.swolf||"",
-      data.run||"",
-      data.squat||"",
-      data.press||"",
-      data.notes||""
-    ]);
-  }
-  const csv=rows.map(r=>r.map(csvEscape).join(",")).join("\r\n");
-  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="aaron-bell-phase2-training-log-"+new Date().toISOString().slice(0,10)+".csv";
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
+// offsets: 0 Mon, 1 Tue, 2 Wed, 3 Thu, 4 Fri, 5 Sat, 6 Sun
+// Mon/Wed are office days — no training possible. Tue swim, Thu lower, Fri upper, Sat long ride, Sun run.
+const WEEKS = [
+  { n:1, focus:"Foundation phase begins. 80km with your first sweet-spot block. Calibration week for the HR/speed numbers above — log everything, targets get tighter from here.",
+    thu:{name:"Lower body strength", focus:"Front squat 4x6 @70kg &middot; RDL 3x8 @50kg &middot; Glute bridge 3x10 @100kg &middot; Split squat 3x10/side @14kg + QL circuit.", duration:"55&ndash;65 min"},
+    fri:{name:"Upper body strength", focus:"Bench 4x6 @30kg &middot; Weighted pull-up 4x6 @15&ndash;17.5kg &middot; Row 3x10 @35kg &middot; Face pull 3x15 @22kg &middot; Tricep 3x12 @22kg.", duration:"55&ndash;65 min"},
+    sat:{name:"Long ride &mdash; 80km", focus:"Z2 steady @115&ndash;134bpm / 22&ndash;25km/h + 2x15min sweet spot @155&ndash;165bpm / 29&ndash;31km/h late in the ride. 50g/hr carbs.", duration:"~3hr30", speedTarget:[22,25]},
+    sun:{name:"Easy run", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km.", duration:"40&ndash;50 min"} },
+  { n:2, focus:"90km with threshold work built into the ride, bumped up from tempo since the standalone Friday session is gone. Watch bench &mdash; it's been drifting down; flag if it keeps sliding.",
+    thu:{name:"Lower body strength", focus:"Front squat 4x6 @70kg &middot; RDL 3x8 @50kg &middot; Glute bridge 3x10 @100kg &middot; Split squat 3x10/side @14kg + QL circuit.", duration:"55&ndash;65 min"},
+    fri:{name:"Upper body strength", focus:"Bench 4x6 @30kg &middot; Weighted pull-up 4x6 @15&ndash;17.5kg &middot; Row 3x10 @35kg &middot; Face pull 3x15 @22kg &middot; Tricep 3x12 @22kg.", duration:"55&ndash;65 min"},
+    sat:{name:"Long ride &mdash; 90km", focus:"Z2 steady @115&ndash;134bpm / 22&ndash;25km/h + 3x12min threshold @160&ndash;173bpm / 30&ndash;32km/h. 55g/hr carbs.", duration:"~3hr45", speedTarget:[23,26]},
+    sun:{name:"Easy run", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km.", duration:"40&ndash;50 min"} },
+  { n:3, focus:"100km with the block's first VO2 opener and a genuine race-pace check at 145&ndash;155bpm / 24km/h. Don't chase the opener past prescribed effort &mdash; you've got 3+ hours after it.",
+    thu:{name:"Lower body strength", focus:"Front squat 4x6 @70kg &middot; RDL 3x8 @50kg &middot; Glute bridge 3x10 @100kg &middot; Split squat 3x10/side @14kg + QL circuit.", duration:"55&ndash;65 min"},
+    fri:{name:"Upper body strength", focus:"Bench 4x6 @30kg &middot; Weighted pull-up 4x6 @15&ndash;17.5kg &middot; Row 3x10 @35kg &middot; Face pull 3x15 @22kg &middot; Tricep 3x12 @22kg.", duration:"55&ndash;65 min"},
+    sat:{name:"Long ride &mdash; 100km", focus:"4x3min VO2 opener @174+bpm (feel, all-out) while fresh + Z2 steady + 20min race-pace finish @145&ndash;155bpm, target 24km/h &mdash; first live race-pace check. 60g/hr carbs.", duration:"~4hr15", speedTarget:[23,26]},
+    sun:{name:"Easy run", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km.", duration:"40&ndash;50 min"} },
+  { n:4, focus:"Cutback week &mdash; easy across the board. This is where the last 3 weeks' adaptation actually lands, not a week to push through.",
+    thu:{name:"Lower body strength", focus:"Front squat 3x5 @80kg &middot; RDL 3x6 @55kg &middot; Glute bridge 3x8 @110kg &middot; Split squat 2x10/side @15kg.", duration:"50&ndash;60 min"},
+    fri:{name:"Upper body strength", focus:"Bench 3x5 @34kg &middot; Weighted pull-up 3x5 @20kg &middot; Row 3x8 @38kg &middot; Accessories 2x12 maintenance.", duration:"50&ndash;60 min"},
+    sat:{name:"Cutback ride &mdash; 65km", focus:"Easy Z1&ndash;2 @&lt;134bpm / &lt;25km/h, cadence drills only. Carbs as needed.", duration:"~2hr45", speedTarget:[20,25]},
+    sun:{name:"Easy run + strides", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km, + 6x20sec strides at the end.", duration:"40&ndash;50 min"} },
+  { n:5, focus:"Build phase. 110km with hill repeats &mdash; go by HR/RPE here, not speed, gradient makes speed meaningless.",
+    thu:{name:"Lower body strength", focus:"Front squat 3x5 @80kg &middot; RDL 3x6 @55kg &middot; Glute bridge 3x8 @110kg &middot; Split squat 2x10/side @15kg.", duration:"50&ndash;60 min"},
+    fri:{name:"Upper body strength", focus:"Bench 3x5 @34kg &middot; Weighted pull-up 3x5 @20kg &middot; Row 3x8 @38kg &middot; Accessories 2x12 maintenance.", duration:"50&ndash;60 min"},
+    sat:{name:"Long ride &mdash; 110km", focus:"Z2 steady + hill repeat block: 6x3min hard seated climbing @155&ndash;173bpm (HR/RPE, not km/h). 65g/hr carbs.", duration:"~4hr45", speedTarget:[20,24]},
+    sun:{name:"Easy run + strides", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km, + 6x20sec strides at the end.", duration:"40&ndash;50 min"} },
+  { n:6, focus:"120km plus a brick run off the bike &mdash; practising the run-off-bike transition ahead of race day.",
+    thu:{name:"Lower body strength", focus:"Front squat 3x5 @80kg &middot; RDL 3x6 @55kg &middot; Glute bridge 3x8 @110kg &middot; Split squat 2x10/side @15kg.", duration:"50&ndash;60 min"},
+    fri:{name:"Upper body strength", focus:"Bench 3x5 @34kg &middot; Weighted pull-up 3x5 @20kg &middot; Row 3x8 @38kg &middot; Accessories 2x12 maintenance.", duration:"50&ndash;60 min"},
+    sat:{name:"Long ride &mdash; 120km", focus:"Z2 steady @115&ndash;134bpm / 22&ndash;25km/h + brick: 20min easy run off the bike. 70g/hr carbs.", duration:"~5hr", speedTarget:[22,25]},
+    sun:{name:"Easy run + strides", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km, + 6x20sec strides at the end.", duration:"40&ndash;50 min"} },
+  { n:7, focus:"Second cutback. Easy + bike handling. Legs and mind fresh going into peak phase.",
+    thu:{name:"Lower body strength", focus:"Front squat 2x5 top @85kg then 1x5 back-off @70kg &middot; RDL 2x6 @50kg &middot; Glute bridge 2x10 @100kg &middot; QL circuit priority.", duration:"45&ndash;55 min"},
+    fri:{name:"Upper body strength", focus:"Bench 2x5 @36kg &middot; Weighted pull-up 2x5 @20&ndash;22.5kg &middot; Row/accessories 1&ndash;2x10 maintenance only.", duration:"45&ndash;55 min"},
+    sat:{name:"Cutback ride &mdash; 85km", focus:"Easy + bike handling/technique, HR capped @134bpm.", duration:"~3hr40", speedTarget:[20,25]},
+    sun:{name:"Threshold run", focus:"20min warm-up (6:00/km) + 3x8min @155&ndash;173bpm / 5:00&ndash;5:15/km + 15min easy.", duration:"~55 min"} },
+  { n:8, focus:"Peak week &mdash; 140km dress rehearsal. Full race nutrition, kit, and pacing test. This ride tells you whether 6:30 is realistic or 7:00 is the smarter target.",
+    thu:{name:"Lower body strength", focus:"Front squat 2x5 top @85kg then 1x5 back-off @70kg &middot; RDL 2x6 @50kg &middot; Glute bridge 2x10 @100kg &middot; QL circuit priority. Drop to bodyweight if legs feel heavy going into Saturday.", duration:"45&ndash;55 min"},
+    fri:{name:"Upper body strength", focus:"Bench 2x5 @36kg &middot; Weighted pull-up 2x5 @20&ndash;22.5kg &middot; Row/accessories 1&ndash;2x10 maintenance only.", duration:"45&ndash;55 min"},
+    sat:{name:"Dress rehearsal &mdash; 140km", focus:"Target 24km/h avg for the full 140km, HR capped under 150bpm for the first 100km. Full race nutrition + kit test. 75&ndash;80g/hr carbs.", duration:"~5hr50", speedTarget:[23,25]},
+    sun:{name:"Threshold run", focus:"20min warm-up (6:00/km) + 3x8min @155&ndash;173bpm / 5:00&ndash;5:15/km + 15min easy.", duration:"~55 min"} },
+  { n:9, focus:"100km with race-pace intervals &mdash; the last big quality session before taper.",
+    thu:{name:"Lower body strength", focus:"Front squat 2x5 top @85kg then 1x5 back-off @70kg &middot; RDL 2x6 @50kg &middot; Glute bridge 2x10 @100kg &middot; QL circuit priority.", duration:"45&ndash;55 min"},
+    fri:{name:"Upper body strength", focus:"Bench 2x5 @36kg &middot; Weighted pull-up 2x5 @20&ndash;22.5kg &middot; Row/accessories 1&ndash;2x10 maintenance only.", duration:"45&ndash;55 min"},
+    sat:{name:"Long ride &mdash; 100km", focus:"3x20min @150&ndash;160bpm / 25&ndash;27km/h &mdash; final rehearsal of goal race pace. 70g/hr carbs.", duration:"~4hr15", speedTarget:[25,27]},
+    sun:{name:"Threshold run", focus:"20min warm-up (6:00/km) + 3x8min @155&ndash;173bpm / 5:00&ndash;5:15/km + 15min easy.", duration:"~55 min"} },
+  { n:10, focus:"Taper begins. Shorter across the board, openers keep the legs sharp without adding fatigue.",
+    thu:{name:"Mobility + light activation", focus:"Bodyweight and light band work only. No loaded front squat, RDL, or glute bridge this phase.", duration:"30&ndash;40 min"},
+    fri:{name:"Mobility + light activation", focus:"Bench and pull-ups OK at easy RPE 5&ndash;6 feel-good level &mdash; they don't touch the legs.", duration:"30&ndash;40 min"},
+    sat:{name:"Taper ride &mdash; 60km", focus:"Easy Z2 @22&ndash;25km/h + 3x3min openers @165&ndash;173bpm. Light carbs.", duration:"~2hr30", speedTarget:[22,25]},
+    sun:{name:"Easy run", focus:"20&ndash;30min easy only @&lt;134bpm &mdash; no quality, legs are for the bike now.", duration:"20&ndash;30 min"} },
+  { n:11, focus:"Race week. Tuesday shakeout only, then rest. Round the Lake, Saturday 28 November &mdash; target 24km/h avg, 7:00 finish, HR under 150bpm through 100km.",
+    thu:{name:"Off &mdash; race week", focus:"No loaded lower-body work this close to race day.", duration:""},
+    fri:{name:"Off &mdash; race week", focus:"Easy feel-good movement only if anything.", duration:""},
+    sat:{name:"RACE DAY &mdash; 168km", focus:"Round the Lake. Target 24km/h avg (7:00 finish). HR under 150bpm through 100km, allow drift into Z3/Z4 in the final 30&ndash;40km if legs are good. 70&ndash;80g/hr carbs.", duration:"6&ndash;8 hrs", speedTarget:[21,28]},
+    sun:{name:"Recovery", focus:"You just rode 168km around a lake. Rest.", duration:""} },
+];
+// Tuesday swim is constant every week
+const SWIM = {name:"Pool swim", focus:"6:30am session &mdash; continue current set structure toward race-week taper. Watch the SWOLF trend.", duration:"45&ndash;55 min"};
+
+let DATA = {};
+let currentWeek = 1;
+
 function weekStart(w){const d=new Date(START_DATE);d.setDate(d.getDate()+(w-1)*7);return d;}
 function fmt(d){return d.getDate()+" "+MONTHS[d.getMonth()];}
 function isToday(w,off){const t=new Date();const d=new Date(weekStart(w));d.setDate(d.getDate()+off);return d.toDateString()===t.toDateString();}
-function getSession(w,off){const b=SESSIONS.find(s=>s.offset===off);const ov=(OVERRIDES[w]||{})[off];return ov?{...b,...ov}:b;}
+function weekData(w){return WEEKS.find(x=>x.n===w);}
+
+function setStatus(msg, isErr){
+  const el=document.getElementById('statusLine');
+  el.textContent=msg;
+  el.className='status-line'+(isErr?' err':'');
+}
+
+const HAS_CLAUDE_STORAGE = (typeof window !== 'undefined') && !!window.storage;
+
+async function loadAll(){
+  if(HAS_CLAUDE_STORAGE){
+    try{
+      const res = await window.storage.get(STORAGE_KEY, false);
+      DATA = (res && res.value) ? JSON.parse(res.value) : {};
+    }catch(e){
+      DATA = {};
+    }
+  } else {
+    try{
+      DATA = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    }catch(e){
+      DATA = {};
+    }
+  }
+  for(let w=1; w<=TOTAL_WEEKS; w++){ if(!DATA[w]) DATA[w] = {}; }
+}
+
+async function saveAll(){
+  if(HAS_CLAUDE_STORAGE){
+    try{
+      setStatus('saving\u2026');
+      const res = await window.storage.set(STORAGE_KEY, JSON.stringify(DATA), false);
+      setStatus(res ? 'saved' : 'could not save \u2014 try again', !res);
+    }catch(e){
+      setStatus('save failed', true);
+    }
+  } else {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA));
+      setStatus('saved');
+    }catch(e){
+      setStatus('save failed', true);
+    }
+  }
+}
+
+function getSessionsForWeek(w){
+  const wd = weekData(w);
+  return [
+    {offset:0, type:"rest", name:"Off \u2014 office", focus:"", duration:""},
+    {offset:1, type:"swim", name:SWIM.name, focus:SWIM.focus, duration:SWIM.duration},
+    {offset:2, type:"rest", name:"Off \u2014 office", focus:"", duration:""},
+    {offset:3, type:"strength", name:wd.thu.name, focus:wd.thu.focus, duration:wd.thu.duration},
+    {offset:4, type:"upper", name:wd.fri.name, focus:wd.fri.focus, duration:wd.fri.duration},
+    {offset:5, type:"bike", name:wd.sat.name, focus:wd.sat.focus, duration:wd.sat.duration},
+    {offset:6, type:"run", name:wd.sun.name, focus:wd.sun.focus, duration:wd.sun.duration},
+  ];
+}
 
 function render(){
-  const w=currentWeek;const data=load(w);
-  const ws=weekStart(w);const we=new Date(ws);we.setDate(we.getDate()+6);
-  document.getElementById("weekNum").textContent="WEEK "+w+" OF 12";
-  document.getElementById("weekDates").textContent=fmt(ws)+" – "+fmt(we)+" 2026";
-  document.getElementById("prevBtn").disabled=w<=1;
-  document.getElementById("nextBtn").disabled=w>=12;
-  const pct=Math.round(((w-1)/12)*100);
+  const w=currentWeek; const data=DATA[w]||{};
+  const wd=weekData(w);
+  const ws=weekStart(w); const we=new Date(ws); we.setDate(we.getDate()+6);
+  document.getElementById("weekNum").textContent="WEEK "+w+" OF "+TOTAL_WEEKS;
+  document.getElementById("weekDates").textContent=fmt(ws)+" \u2013 "+fmt(we)+" 2026";
+  document.getElementById("prevBtn").disabled = w<=1;
+  document.getElementById("nextBtn").disabled = w>=TOTAL_WEEKS;
+  const pct=Math.round(((w-1)/TOTAL_WEEKS)*100);
   document.getElementById("progressBar").style.width=pct+"%";
-  document.getElementById("progressLabel").textContent=(w-1)+" of 12 weeks";
-  document.getElementById("weekFocus").innerHTML="<strong>Week "+w+" focus:</strong> "+WEEK_FOCUS[w-1];
-  const list=document.getElementById("sessionsList");list.innerHTML="";
-  SESSIONS.forEach((base)=>{
-    const s=getSession(w,base.offset);
-    const done=!!data["done_"+base.offset];
-    const today=isToday(w,base.offset);
-    const isRest=s.type==="rest";
-    const d=new Date(ws);d.setDate(d.getDate()+base.offset);
+  document.getElementById("progressLabel").textContent=(w-1)+" of "+TOTAL_WEEKS+" weeks";
+  document.getElementById("weekFocus").innerHTML="<strong>Week "+w+" focus:</strong> "+wd.focus;
+
+  const sessions = getSessionsForWeek(w);
+  const list=document.getElementById("sessionsList"); list.innerHTML="";
+  sessions.forEach((s)=>{
+    const done=!!data["done_"+s.offset];
+    const today=isToday(w, s.offset);
+    const isRest = s.type==="rest";
+    const d=new Date(ws); d.setDate(d.getDate()+s.offset);
     const col=TYPE_COLORS[s.type];
+    const hasWC = !isRest && WC_PROTOCOLS[s.type];
     const card=document.createElement("div");
     card.className="session-card"+(done?" done":"")+(isRest?" is-rest":"")+(today?" is-today":"");
-    if(!isRest)card.onclick=()=>toggleDone(base.offset);
-    const hasWC = !isRest && WC_PROTOCOLS[s.type];
+    if(!isRest) card.onclick=()=>toggleDone(s.offset);
     card.innerHTML=`
       <div class="day-col">
-        <div class="day-name">${DAYS[base.offset]}</div>
+        <div class="day-name">${DAYS[s.offset]}</div>
         <div class="day-num">${d.getDate()}</div>
       </div>
       <div class="session-body">
@@ -627,42 +483,153 @@ function render(){
         ${!isRest?`<div class="session-focus-text">${s.focus}</div>`:""}
         ${s.duration?`<div class="session-duration">${s.duration}</div>`:""}
         ${hasWC?`<div class="wc-toggle">
-          <button class="wc-btn warmup" onclick="event.stopPropagation();toggleWC('${s.type}','warmup',this)">▲ Warm-up</button>
-          <button class="wc-btn cooldown" onclick="event.stopPropagation();toggleWC('${s.type}','cooldown',this)">▼ Cool-down</button>
+          <button class="wc-btn warmup" onclick="event.stopPropagation();toggleWC('${s.type}','warmup',this)">&#9650; Warm-up</button>
+          <button class="wc-btn cooldown" onclick="event.stopPropagation();toggleWC('${s.type}','cooldown',this)">&#9660; Cool-down</button>
         </div>`:""}
       </div>
-      ${!isRest?`<div class="check-col"><button class="check-btn" onclick="event.stopPropagation();toggleDone(${base.offset})">&#10003;</button></div>`:""}
+      ${!isRest?`<div class="check-col"><button class="check-btn" onclick="event.stopPropagation();toggleDone(${s.offset})">&#10003;</button></div>`:""}
     `;
     list.appendChild(card);
   });
-  ["swolf","run","squat","press"].forEach(k=>{const el=document.getElementById("m-"+k);if(el)el.value=data[k]||"";});
-  ["green","amber","red"].forEach(l=>{const btn=document.getElementById("ql-"+l);btn.className="ql-btn"+(data.ql===l?" "+l:"");});
-  document.getElementById("weekNotes").value=data.notes||"";
+
+  ["swolf","km","time","squat","press"].forEach(k=>{
+    const el=document.getElementById("m-"+k);
+    if(el) el.value = data[k]||"";
+  });
+  ["green","amber","red"].forEach(l=>{
+    const btn=document.getElementById("ql-"+l);
+    btn.className="ql-btn"+(data.ql===l?" "+l:"");
+  });
+  document.getElementById("weekNotes").value = data.notes||"";
+  document.getElementById("m-speed-target").textContent = "target "+wd.sat.speedTarget[0]+"\u2013"+wd.sat.speedTarget[1]+"km/h";
+  calcSpeed();
   renderHistory();
 }
 
+function parseTime(str){
+  if(!str) return null;
+  const m = str.match(/^(\d+):(\d{1,2})$/);
+  if(!m) return null;
+  const hours = parseInt(m[1],10) + parseInt(m[2],10)/60;
+  return hours>0 ? hours : null;
+}
+
+function calcSpeed(){
+  const data = DATA[currentWeek]||{};
+  const wd = weekData(currentWeek);
+  const km = parseFloat(data.km);
+  const hrs = parseTime(data.time);
+  const el = document.getElementById("m-speed");
+  if(!km || !hrs){ el.textContent="\u2014"; el.style.color=""; return; }
+  const speed = km/hrs;
+  el.textContent = speed.toFixed(1);
+  const [lo] = wd.sat.speedTarget;
+  el.style.color = speed>=lo ? "var(--strength)" : "var(--upper)";
+}
+
 function renderHistory(){
-  const grid=document.getElementById("historyGrid");grid.innerHTML="";
-  for(let w=1;w<=12;w++){
-    const data=load(w);
-    const total=SESSIONS.filter(s=>s.type!=="rest").length;
-    const done=SESSIONS.filter(s=>s.type!=="rest"&&data["done_"+s.offset]).length;
+  const grid=document.getElementById("historyGrid"); grid.innerHTML="";
+  for(let w=1; w<=TOTAL_WEEKS; w++){
+    const data=DATA[w]||{};
+    const sessions=getSessionsForWeek(w).filter(s=>s.type!=="rest");
+    const total=sessions.length;
+    const done=sessions.filter(s=>data["done_"+s.offset]).length;
     const cell=document.createElement("div");
     cell.className="history-cell"+(done===total&&total>0?" full":done>0?" has-data":"")+(w===currentWeek?" current":"");
     cell.title="Week "+w+": "+done+"/"+total+" sessions";
+    cell.onclick=()=>{currentWeek=w;render();window.scrollTo({top:0,behavior:"smooth"});};
     grid.appendChild(cell);
   }
 }
 
-function changeWeek(dir){const nw=currentWeek+dir;if(nw<1||nw>12)return;currentWeek=nw;render();window.scrollTo({top:0,behavior:"smooth"});}
-function toggleDone(off){const data=load(currentWeek);data["done_"+off]=!data["done_"+off];save(currentWeek,data);render();}
-function setQL(l){const data=load(currentWeek);data.ql=data.ql===l?null:l;save(currentWeek,data);render();}
-function saveMeta(k,v){const data=load(currentWeek);data[k]=v;save(currentWeek,data);renderHistory();}
+function changeWeek(dir){
+  const nw=currentWeek+dir;
+  if(nw<1||nw>TOTAL_WEEKS) return;
+  currentWeek=nw; render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toggleDone(off){
+  const data=DATA[currentWeek]||(DATA[currentWeek]={});
+  data["done_"+off]=!data["done_"+off];
+  render(); saveAll();
+}
+function setQL(l){
+  const data=DATA[currentWeek]||(DATA[currentWeek]={});
+  data.ql = data.ql===l ? null : l;
+  render(); saveAll();
+}
+function saveMeta(k,v){
+  const data=DATA[currentWeek]||(DATA[currentWeek]={});
+  data[k]=v;
+  saveAll();
+}
 
 function detectWeek(){
   const today=new Date();
-  for(let w=1;w<=12;w++){const ws=weekStart(w);const we=new Date(ws);we.setDate(we.getDate()+6);if(today>=ws&&today<=we)return w;}
-  return today<START_DATE?1:12;
+  for(let w=1; w<=TOTAL_WEEKS; w++){
+    const ws=weekStart(w); const we=new Date(ws); we.setDate(we.getDate()+6);
+    if(today>=ws && today<=we) return w;
+  }
+  return today<START_DATE ? 1 : TOTAL_WEEKS;
+}
+
+function csvEscape(v){
+  v=(v===undefined||v===null)?"":String(v);
+  if(/[",\n\r]/.test(v)){v='"'+v.replace(/"/g,'""')+'"';}
+  return v;
+}
+function exportData(){
+  const headers=["Week","Start Date","End Date","Tue Swim Done","Thu Lower Done","Fri Upper Done","Sat Ride Done","Sun Run Done","QL Status","Swolf","Ride km","Ride Time","Front Squat (kg)","Bench (kg)","Week Notes"];
+  const rows=[headers];
+  for(let w=1; w<=TOTAL_WEEKS; w++){
+    const data=DATA[w]||{};
+    const ws=weekStart(w); const we=new Date(ws); we.setDate(we.getDate()+6);
+    rows.push([
+      w, fmt(ws)+" 2026", fmt(we)+" 2026",
+      data["done_1"]?"Yes":"No", data["done_3"]?"Yes":"No", data["done_4"]?"Yes":"No", data["done_5"]?"Yes":"No", data["done_6"]?"Yes":"No",
+      data.ql||"", data.swolf||"", data.km||"", data.time||"", data.squat||"", data.press||"", data.notes||""
+    ]);
+  }
+  const csv=rows.map(r=>r.map(csvEscape).join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="aaron-bell-taupo-build-log-"+new Date().toISOString().slice(0,10)+".csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function toggleWC(sessionType, panelType, btnEl) {
+  const panelId = 'wc-' + sessionType + '-' + panelType;
+  let panel = document.getElementById(panelId);
+  const card = btnEl.closest('.session-card');
+
+  if (panel && panel.classList.contains('open')) {
+    panel.classList.remove('open');
+    btnEl.classList.remove('active-warmup', 'active-cooldown');
+    return;
+  }
+  card.querySelectorAll('.wc-panel').forEach(p => p.classList.remove('open'));
+  card.querySelectorAll('.wc-btn').forEach(b => b.classList.remove('active-warmup', 'active-cooldown'));
+
+  if (!panel) {
+    const data = WC_PROTOCOLS[sessionType] && WC_PROTOCOLS[sessionType][panelType];
+    if (!data) return;
+    const colorClass = panelType === 'warmup' ? 'warmup' : 'cooldown';
+    let phasesHtml = '';
+    data.phases.forEach(([time, name, items]) => {
+      const itemsHtml = items.map(i => `<div class="wc-item">${i}</div>`).join('');
+      phasesHtml += `<div class="wc-phase"><div class="wc-phase-header"><span class="wc-phase-time">${time}</span> \u2014 ${name}</div>${itemsHtml}</div>`;
+    });
+    const noteHtml = data.note ? `<div class="wc-note">${data.note}</div>` : '';
+    panel = document.createElement('div');
+    panel.className = 'wc-panel';
+    panel.id = panelId;
+    panel.innerHTML = `<div class="wc-panel-title ${colorClass}">${data.title}</div>${phasesHtml}${noteHtml}`;
+    btnEl.closest('.session-body').appendChild(panel);
+  }
+  panel.classList.add('open');
+  btnEl.classList.add(panelType === 'warmup' ? 'active-warmup' : 'active-cooldown');
 }
 
 const WC_PROTOCOLS = {
@@ -697,37 +664,6 @@ const WC_PROTOCOLS = {
       ['7:00 – 8:00', 'Nervous system reset', [`<strong>Diaphragmatic breathing</strong> — 10 deep breaths. Inhale 4, hold 2, exhale 6.`]],
     ], note: `Left shoulder carries more load from swimming. On swim days hold doorway chest stretch and overhead lat stretch on the LEFT side for an extra 20-30 seconds.` },
   },
-  'crossfit': {
-    'warmup': { title: `CrossFit Warm-Up — 10 min`, phases: [
-      ['0:00 – 2:00', 'Tissue prep', [`<strong>Row, bike or easy run</strong> — 2 min building intensity. Full body.`]],
-      ['2:00 – 4:00', 'Hip and spine mobility', [`<strong>Hip circle</strong> — 10 each direction. Hands on hips, large circles.`,`<strong>Cat/cow</strong> — 10 reps. Full spine flexion and extension.`,`<strong>Inchworm</strong> — 5 reps. Walk hands out to plank, walk feet to hands.`]],
-      ['4:00 – 7:00', 'Activation', [`<strong>Glute bridge</strong> — 15 reps. Drive hips up, squeeze at top for 2 seconds.`,`<strong>Band pull-apart</strong> — 15 reps. Shoulders ready for any overhead work.`,`<strong>Banded lateral walk</strong> — 10 steps each direction. Hip complex activation.`]],
-      ['7:00 – 9:00', 'Movement prep', [`<strong>Air squat</strong> — 10 slow reps. Full depth, chest up, knees tracking toes.`,`<strong>Kipping swing or dead hang</strong> — 20 seconds. Shoulder prep for gymnastics.`,`<strong>Hip flexor stretch</strong> — 30 seconds each side. Quick but deliberate.`]],
-      ['9:00 – 10:00', 'WOD-specific prep', [`<strong>2-3 reps of each movement</strong> at light load. Rehearse the patterns before the clock starts.`]],
-    ], note: `AMRAP pacing reminder: decide your opening round target BEFORE the clock starts. Write it on your hand if you have to. Going out too hard costs you more reps than going conservative.` },
-    'cooldown': { title: `CrossFit Cool-Down — 8 min`, phases: [
-      ['0:00 – 2:00', 'Heart rate down', [`<strong>Easy walk or slow row</strong> — non-negotiable. Never stretch above 100 bpm.`]],
-      ['2:00 – 3:30', 'Hip flexor and quad reset', [`<strong>Kneeling hip flexor stretch</strong> — 45 seconds each side.`,`<strong>Standing quad stretch</strong> — 30 seconds each side.`]],
-      ['3:30 – 5:00', 'Thoracic and shoulder reset', [`<strong>Thoracic extension over foam roller</strong> — 60 seconds.`,`<strong>Doorway chest stretch</strong> — 30 seconds each side.`]],
-      ['5:00 – 6:30', 'Lower chain', [`<strong>Calf and Achilles stretch</strong> — 45 seconds each side. Priority as run volume builds.`,`<strong>Seated hamstring stretch</strong> — 45 seconds each side.`]],
-      ['6:30 – 7:30', 'QL reset', [`<strong>Supine spinal twist</strong> — 45 seconds each side. Left side slightly longer.`,`<strong>Child's pose</strong> — 30 seconds. Breathe into lower back.`]],
-      ['7:30 – 8:00', 'Nervous system reset', [`<strong>Diaphragmatic breathing</strong> — 10 deep breaths. Inhale 4, hold 2, exhale 6.`]],
-    ], note: `WOD additions: heavy barbell = add cat/cow before spinal twist. Gymnastics = add dead hang. Running = add left QL side stretch (reach right arm overhead, lean right) for 60 seconds.` },
-  },
-  'run': {
-    'warmup': { title: `Run Warm-Up — 8 min`, phases: [
-      ['0:00 – 2:00', 'Easy walk', [`<strong>Brisk walk</strong> — 2 min. Transition from rest to movement. Do not skip.`]],
-      ['2:00 – 4:00', 'Hip and QL prep', [`<strong>Hip flexor stretch</strong> — 45 seconds each side. Left side priority.`,`<strong>Left QL side stretch</strong> — 45 seconds. Right arm overhead, lean right. Feel left side lengthen.`]],
-      ['4:00 – 6:00', 'Activation', [`<strong>Glute bridge</strong> — 15 reps. Activate glutes before they have to work.`,`<strong>Single leg glute bridge</strong> — 10 each side. Mirrors the single-leg demand of running.`,`<strong>Calf raise</strong> — 15 reps each side. Wake up the Achilles before load.`]],
-      ['6:00 – 8:00', 'Dynamic prep', [`<strong>Leg swing</strong> — 10 forward/back + 10 lateral each leg. Hold wall, loose and controlled.`,`<strong>High knee walk</strong> — 10 reps. Slow and deliberate, feel hip flexor loading.`,`<strong>Easy jog</strong> — 60 seconds at 50% effort. First minute always easy.`]],
-    ], note: `First kilometre is always Zone 2 regardless of how good you feel. HR should be below 140 bpm for the first 5 minutes. Let the body warm into the effort.` },
-    'cooldown': { title: `Run Cool-Down — 6 min`, phases: [
-      ['0:00 – 2:00', 'Easy walk', [`<strong>2 min easy walk</strong> — transition from running gait. Heart rate below 110 bpm.`]],
-      ['2:00 – 3:30', 'Calf and Achilles', [`<strong>Calf stretch</strong> — 45 seconds each side. Straight leg then bent knee (soleus). Priority as run volume builds.`]],
-      ['3:30 – 5:00', 'Hip flexor and QL', [`<strong>Hip flexor stretch</strong> — 45 seconds each side.`,`<strong>Left QL side stretch</strong> — 45 seconds. Right arm overhead, lean right. Every single run cool-down without exception.`]],
-      ['5:00 – 6:00', 'Nervous system reset', [`<strong>Standing quad stretch</strong> — 30 seconds each side.`,`<strong>Diaphragmatic breathing</strong> — 10 deep breaths. Inhale 4, hold 2, exhale 6.`]],
-    ], note: `QL check every run: did the left side feel different to the right during the run? Any asymmetry in your gait = flag amber in the dashboard and reduce next run by 20%.` },
-  },
   'strength': {
     'warmup': { title: `Lower Body Warm-Up — 10 min`, phases: [
       ['0:00 – 2:00', 'Tissue prep', [`<strong>Easy bike or brisk walk</strong> — 2 min. Raise core temperature before any activation.`]],
@@ -749,7 +685,7 @@ const WC_PROTOCOLS = {
       ['2:00 – 4:00', 'Hip and QL prep', [`<strong>Hip flexor stretch</strong> — 45 seconds each side. Left side priority.`,`<strong>Left QL side stretch</strong> — 45 seconds. Right arm overhead, lean right.`]],
       ['4:00 – 6:00', 'Activation', [`<strong>Glute bridge</strong> — 15 reps. The hip-flexed riding position under-uses glutes — wake them up before they're asked to push.`,`<strong>Banded lateral walk</strong> — 10 steps each direction.`]],
       ['6:00 – 8:00', 'Bike-specific', [`<strong>Cadence build</strong> — 90 seconds, easy gear, building cadence from 70 to 90rpm. No resistance increase yet.`,`<strong>Position check</strong> — saddle height, reach, gut comfortable for the planned fuelling.`]],
-    ], note: `Fuelling reminder on test days: first carb intake starts at the 60 minute mark, not before — gut tolerance is being trained, not assumed.` },
+    ], note: `Fuelling reminder on carb-test days: first carb intake starts at the 60 minute mark, not before — gut tolerance is being trained, not assumed.` },
     'cooldown': { title: `Bike Cool-Down — 8 min`, phases: [
       ['0:00 – 2:00', 'Easy spin down', [`<strong>Easy pedalling, low resistance</strong> — 2 min. Heart rate below 110bpm before stopping.`]],
       ['2:00 – 4:00', 'Hip flexor release', [`<strong>Kneeling hip flexor stretch</strong> — 60 seconds each side. The riding position shortens these — held longer than other sessions.`,`<strong>Standing quad stretch</strong> — 30 seconds each side.`]],
@@ -758,51 +694,29 @@ const WC_PROTOCOLS = {
       ['7:00 – 8:00', 'Nervous system reset', [`<strong>Diaphragmatic breathing</strong> — 10 deep breaths. Inhale 4, hold 2, exhale 6.`]],
     ], note: `Carb test days: log how the gut felt during and for 2hrs after, not just whether it "worked" — this is the data that decides what stays in the race-day plan.` },
   },
+  'run': {
+    'warmup': { title: `Run Warm-Up — 8 min`, phases: [
+      ['0:00 – 2:00', 'Easy walk', [`<strong>Brisk walk</strong> — 2 min. Transition from rest to movement. Do not skip.`]],
+      ['2:00 – 4:00', 'Hip and QL prep', [`<strong>Hip flexor stretch</strong> — 45 seconds each side. Left side priority.`,`<strong>Left QL side stretch</strong> — 45 seconds. Right arm overhead, lean right. Feel left side lengthen.`]],
+      ['4:00 – 6:00', 'Activation', [`<strong>Glute bridge</strong> — 15 reps. Activate glutes before they have to work.`,`<strong>Single leg glute bridge</strong> — 10 each side. Mirrors the single-leg demand of running.`,`<strong>Calf raise</strong> — 15 reps each side. Wake up the Achilles before load.`]],
+      ['6:00 – 8:00', 'Dynamic prep', [`<strong>Leg swing</strong> — 10 forward/back + 10 lateral each leg. Hold wall, loose and controlled.`,`<strong>High knee walk</strong> — 10 reps. Slow and deliberate, feel hip flexor loading.`,`<strong>Easy jog</strong> — 60 seconds at 50% effort. First minute always easy.`]],
+    ], note: `First kilometre is always Zone 2 regardless of how good you feel. HR should be below 134bpm for the first 5 minutes. Let the body warm into the effort.` },
+    'cooldown': { title: `Run Cool-Down — 6 min`, phases: [
+      ['0:00 – 2:00', 'Easy walk', [`<strong>2 min easy walk</strong> — transition from running gait. Heart rate below 110 bpm.`]],
+      ['2:00 – 3:30', 'Calf and Achilles', [`<strong>Calf stretch</strong> — 45 seconds each side. Straight leg then bent knee (soleus). Priority as run volume builds.`]],
+      ['3:30 – 5:00', 'Hip flexor and QL', [`<strong>Hip flexor stretch</strong> — 45 seconds each side.`,`<strong>Left QL side stretch</strong> — 45 seconds. Right arm overhead, lean right. Every single run cool-down without exception.`]],
+      ['5:00 – 6:00', 'Nervous system reset', [`<strong>Standing quad stretch</strong> — 30 seconds each side.`,`<strong>Diaphragmatic breathing</strong> — 10 deep breaths. Inhale 4, hold 2, exhale 6.`]],
+    ], note: `QL check every run: did the left side feel different to the right during the run? Any asymmetry in your gait = flag amber in the dashboard and reduce next run by 20%.` },
+  },
 };
 
-function toggleWC(sessionType, panelType, btnEl) {
-  const panelId = 'wc-' + sessionType + '-' + panelType;
-  let panel = document.getElementById(panelId);
-  const card = btnEl.closest('.session-card');
-  
-  if (panel && panel.classList.contains('open')) {
-    panel.classList.remove('open');
-    btnEl.classList.remove('active-warmup', 'active-cooldown');
-    return;
-  }
-  
-  // Close any other open panels in this card
-  card.querySelectorAll('.wc-panel').forEach(p => p.classList.remove('open'));
-  card.querySelectorAll('.wc-btn').forEach(b => b.classList.remove('active-warmup', 'active-cooldown'));
-  
-  if (!panel) {
-    // Build panel dynamically
-    const data = WC_PROTOCOLS[sessionType] && WC_PROTOCOLS[sessionType][panelType];
-    if (!data) return;
-    
-    const colorClass = panelType === 'warmup' ? 'warmup' : 'cooldown';
-    let phasesHtml = '';
-    data.phases.forEach(([time, name, items]) => {
-      const itemsHtml = items.map(i => `<div class="wc-item">${i}</div>`).join('');
-      phasesHtml += `<div class="wc-phase"><div class="wc-phase-header"><span class="wc-phase-time">${time}</span> — ${name}</div>${itemsHtml}</div>`;
-    });
-    const noteHtml = data.note ? `<div class="wc-note">${data.note}</div>` : '';
-    
-    panel = document.createElement('div');
-    panel.className = 'wc-panel';
-    panel.id = panelId;
-    panel.innerHTML = `<div class="wc-panel-title ${colorClass}">${data.title}</div>${phasesHtml}${noteHtml}`;
-    btnEl.closest('.session-body').appendChild(panel);
-  }
-  
-  panel.classList.add('open');
-  btnEl.classList.add(panelType === 'warmup' ? 'active-warmup' : 'active-cooldown');
+async function init(){
+  await loadAll();
+  currentWeek = detectWeek();
+  render();
+  setStatus('loaded');
 }
-
-
-
-currentWeek=detectWeek();
-render();
+init();
 </script>
 </body>
 </html>
