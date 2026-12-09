@@ -659,6 +659,7 @@ function toggleWC(sessionType, panelType, btnEl) {
     const noteHtml = data.note ? `<div class="wc-note">${data.note}</div>` : '';
     panel = document.createElement('div');
     panel.className = 'wc-panel';
+    panel.onclick = (e) => e.stopPropagation();
     panel.id = panelId;
     panel.innerHTML = `<div class="wc-panel-title ${colorClass}">${data.title}</div>${phasesHtml}${noteHtml}`;
     btnEl.closest('.session-body').appendChild(panel);
@@ -683,12 +684,13 @@ const WC_PROTOCOLS = {
     ], note: `On weeks where swim volume is high, hold the doorway chest stretch on the LEFT side for an extra 20 seconds. The asymmetry compounds over weeks if ignored.` },
   },
   'upper': {
-    'warmup': { title: `Upper Body Warm-Up — 10 min`, phases: [
+    'warmup': { title: `Upper Body Warm-Up — 12 min`, phases: [
       ['0:00 – 2:00', 'Tissue prep', [`<strong>Row or arm bike easy</strong> — 2 min. Get blood into upper body.`]],
       ['2:00 – 4:00', 'Thoracic mobility', [`<strong>Foam roller thoracic extension</strong> — 60 sec. Roller mid-spine, arms behind head.`,`<strong>Thread the needle</strong> — 8 reps each side. Opens thoracic rotation.`]],
       ['4:00 – 7:00', 'Rotator cuff activation', [`<strong>Band pull-apart</strong> — 2 x 15. Arms straight, pull to chest height.`,`<strong>External rotation with band</strong> — 12 each side. Elbow pinned at 90 degrees.`,`<strong>Dead hang</strong> — 30 seconds. Decompress shoulder joint. Note any asymmetry.`]],
       ['7:00 – 9:00', 'Movement prep', [`<strong>Scapular pull-ups</strong> — 10 reps. Hang, depress and retract blades — no elbow bend.`,`<strong>Push-up plus</strong> — 10 reps. Full push-up, push upper back to ceiling at top.`]],
       ['9:00 – 10:00', 'Final activation', [`<strong>Face pull with band</strong> — 15 reps light. 30% of working weight.`]],
+      ['10:00 – 12:00', 'Lift ramp-up', [`<strong>Pull-up ramp</strong> — bodyweight x5 &middot; half today's added weight x3 &middot; then working sets.`,`<strong>DB bench ramp</strong> — 1 set of 10 with roughly half the weight (e.g. 16s when working at 32s).`,`<strong>Hollow hold primer</strong> — 1 x 15 seconds. Ribs down, lower back pressed to the floor — this is your streamline position.`]],
     ], note: `Shoulder check: one slow bodyweight pull-up before loading. Any clicking or asymmetry — 30 more seconds dead hang and repeat band pull-aparts before touching the bar.` },
     'cooldown': { title: `Upper Body Cool-Down — 8 min`, phases: [
       ['0:00 – 1:00', 'Heart rate down', [`<strong>Easy walk or slow row</strong> — get below 100 bpm before stretching.`]],
@@ -700,11 +702,12 @@ const WC_PROTOCOLS = {
     ], note: `Left shoulder carries more load from swimming. On swim days hold doorway chest stretch and overhead lat stretch on the LEFT side for an extra 20-30 seconds.` },
   },
   'strength': {
-    'warmup': { title: `Lower Body Warm-Up — 10 min`, phases: [
+    'warmup': { title: `Lower Body Warm-Up — 13 min`, phases: [
       ['0:00 – 2:00', 'Tissue prep', [`<strong>Easy bike or brisk walk</strong> — 2 min. Raise core temperature before any activation.`]],
       ['2:00 – 5:00', 'Hip flexor and QL release', [`<strong>90/90 hip stretch</strong> — 60 seconds each side. Left side first, held longer if tight.`,`<strong>Kneeling hip flexor stretch</strong> — 45 seconds each side. Drive hips forward gently.`,`<strong>Cat/cow</strong> — 10 slow reps. Full spine flexion and extension.`]],
       ['5:00 – 8:00', 'Glute activation', [`<strong>Glute bridge</strong> — 2 x 15. Squeeze hard at top for 2 seconds. Then single leg 10 each.`,`<strong>Banded clamshell</strong> — 2 x 15 each side. Light band above knees, feet together.`,`<strong>Banded lateral walk</strong> — 10 steps each direction. Slight squat position.`]],
       ['8:00 – 10:00', 'Movement prep', [`<strong>Bodyweight Romanian deadlift</strong> — 10 slow reps. Hip hinge pattern — no lower back rounding.`,`<strong>Bodyweight split squat</strong> — 8 each side. Slow descent, pause at bottom.`,`<strong>Leg swing</strong> — 10 forward/back + 10 lateral each leg.`]],
+      ['10:00 – 13:00', 'Jump prep + front squat ramp', [`<strong>Pogo hops</strong> — 2 x 10. Quick, stiff ankles. Primes the box jumps.`,`<strong>Box jump practice</strong> — 2 easy singles on a low box. Then do your 10 working singles.`,`<strong>Front squat ramp</strong> — empty bar x8 &middot; 50% of today's weight x5 &middot; 70% x3 &middot; 85% x2 &middot; then working sets. Heavy block (wk 9+): add a 90% x1.`,`<strong>RDL ramp</strong> — one set of 8 at half the working weight before your first set.`]],
     ], note: `QL check before loading: one bodyweight hip hinge — does the left side feel neutral? Any tightness = extra 60 sec kneeling hip flexor stretch on the left before picking up the bar.` },
     'cooldown': { title: `Lower Body Cool-Down — 8 min`, phases: [
       ['0:00 – 1:00', 'Heart rate down', [`<strong>Easy walk</strong> — heart rate below 100 bpm before stretching.`]],
