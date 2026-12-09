@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aaron Bell — Training Dashboard · Taupō Build</title>
+<title>Aaron Bell — Training Dashboard · Swim + Strength 12wk</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -131,7 +131,7 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 /* HISTORY */
 .history-wrap{margin-bottom:28px;}
 .history-label{display:flex;justify-content:space-between;font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
-.history-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;}
+.history-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;}
 .history-cell{aspect-ratio:1;background:var(--surface2);transition:background 0.2s;cursor:pointer;}
 .history-cell.has-data{background:rgba(61,157,232,0.3);}
 .history-cell.full{background:var(--strength);}
@@ -179,13 +179,13 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 <div class="hero">
   <div class="hero-stripe"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Phase 3 · Taupō Race Build · Sep – Nov 2026</div>
+    <div class="hero-eyebrow">Swim + Strength Block · 7 Dec 2026 – 28 Feb 2027</div>
     <div class="hero-name">Aaron <span>Bell</span></div>
-    <div class="hero-tagline">Lake Taupō Cycle Challenge · Round the Lake · 168km</div>
+    <div class="hero-tagline">Stronger in the water · stronger in the gym · 12 weeks</div>
     <div class="hero-chips">
-      <span class="hero-chip">5 sessions / week</span>
-      <span class="hero-chip">Taupō · 28 Nov 2026</span>
-      <span class="hero-chip">168km · target 7:00 / 24km/h</span>
+      <span class="hero-chip">4 sessions / week</span>
+      <span class="hero-chip">2 swim · 1 lower · 1 upper</span>
+      <span class="hero-chip">Test week · 22 Feb 2027</span>
       <span class="hero-chip">Highland Park, Auckland</span>
     </div>
   </div>
@@ -194,21 +194,21 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 <div class="app">
 
   <div class="zones-wrap">
-    <div class="zones-title">Numbers to ride/run by</div>
+    <div class="zones-title">Key lifts &mdash; start &rarr; week 12 target</div>
     <table class="zones-table">
-      <tr><td>Z1</td><td>&lt;115bpm</td><td>&lt;20km/h</td><td>Recovery</td></tr>
-      <tr><td>Z2</td><td>115&ndash;134bpm</td><td>22&ndash;25km/h</td><td>Endurance &mdash; bulk of long rides</td></tr>
-      <tr><td>Z3</td><td>135&ndash;154bpm</td><td>26&ndash;28km/h</td><td>Tempo</td></tr>
-      <tr><td>Z4</td><td>155&ndash;173bpm</td><td>29&ndash;32km/h</td><td>Threshold / Sweet Spot</td></tr>
-      <tr><td>Z5</td><td>174+bpm</td><td>feel/RPE</td><td>VO2max &mdash; too short for speed to settle</td></tr>
+      <tr><td>FS</td><td>80kg x6</td><td>&rarr; 105kg</td><td>Front squat 3RM</td></tr>
+      <tr><td>PU</td><td>+15kg x6</td><td>&rarr; +35kg</td><td>Weighted pull-up 3RM</td></tr>
+      <tr><td>DB</td><td>32s x8</td><td>&rarr; 40s x5</td><td>DB bench</td></tr>
+      <tr><td>RDL</td><td>40kg x8</td><td>&rarr; 95kg x5</td><td>QL-safe build &mdash; stop at any left-side tightness</td></tr>
+      <tr><td>SKI</td><td>8 cal/30s</td><td>&rarr; 9 cal</td><td>Ski erg finisher, 30s on / 30s off</td></tr>
     </table>
-    <div class="race-target"><strong>Race day:</strong> 168km at 24km/h avg = 7:00 finish. HR under 150bpm through the first 100km, drift into Z3/Z4 in the final 30&ndash;40km if the legs are good. 8:00 (21km/h) is the floor if the day goes wrong.</div>
+    <div class="race-target"><strong>Rules:</strong> leave 2 reps in the tank. Miss reps &rarr; repeat the week's load. Accessories: hit the top of the rep range on every set, then add the smallest jump. Deload weeks 4 &amp; 8 = every exercise, half the sets, ~70% load. No heavy legs within 72hrs of a blood draw.</div>
   </div>
 
   <div class="week-nav">
     <button class="nav-btn" id="prevBtn" onclick="changeWeek(-1)">&#8249;</button>
     <div class="week-info">
-      <div class="week-number" id="weekNum">WEEK 1 OF 11</div>
+      <div class="week-number" id="weekNum">WEEK 1 OF 12</div>
       <div class="week-dates" id="weekDates"></div>
     </div>
     <button class="nav-btn" id="nextBtn" onclick="changeWeek(1)">&#8250;</button>
@@ -216,8 +216,8 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 
   <div class="progress-wrap">
     <div class="progress-labels">
-      <span>Taupō build progress</span>
-      <span id="progressLabel">0 of 11 weeks</span>
+      <span>Block progress</span>
+      <span id="progressLabel">0 of 12 weeks</span>
     </div>
     <div class="progress-track"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
   </div>
@@ -237,29 +237,29 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
       <div class="metric-unit">Lower = more efficient</div>
     </div>
     <div class="metric-card">
-      <div class="metric-label">Sat ride</div>
-      <input class="metric-input" id="m-km" type="number" step="0.5" placeholder="&#8212;" oninput="saveMeta('km',this.value);calcSpeed();">
-      <div class="metric-unit">km actual</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-label">Ride time</div>
-      <input class="metric-input" id="m-time" type="text" placeholder="h:mm" oninput="saveMeta('time',this.value);calcSpeed();">
-      <div class="metric-unit">e.g. 3:45</div>
-    </div>
-    <div class="metric-card readout">
-      <div class="metric-label">Avg speed</div>
-      <div class="metric-readout" id="m-speed">&#8212;</div>
-      <div class="metric-unit" id="m-speed-target">target &#8212;</div>
+      <div class="metric-label">Ski erg</div>
+      <input class="metric-input" id="m-ski" type="number" step="0.5" placeholder="8" oninput="saveMeta('ski',this.value)">
+      <div class="metric-unit">cal / 30s avg</div>
     </div>
     <div class="metric-card pb">
       <div class="metric-label">Front squat</div>
-      <input class="metric-input" id="m-squat" type="number" placeholder="80" oninput="saveMeta('squat',this.value)">
+      <input class="metric-input" id="m-squat" type="number" step="2.5" placeholder="80" oninput="saveMeta('squat',this.value)">
       <div class="metric-unit">kg &middot; Thu top set</div>
     </div>
     <div class="metric-card pb">
-      <div class="metric-label">Bench press</div>
-      <input class="metric-input" id="m-press" type="number" placeholder="30" oninput="saveMeta('press',this.value)">
-      <div class="metric-unit">kg &middot; Fri top set</div>
+      <div class="metric-label">RDL</div>
+      <input class="metric-input" id="m-rdl" type="number" step="2.5" placeholder="40" oninput="saveMeta('rdl',this.value)">
+      <div class="metric-unit">kg &middot; Thu top set</div>
+    </div>
+    <div class="metric-card pb">
+      <div class="metric-label">Weighted pull-up</div>
+      <input class="metric-input" id="m-pullup" type="number" step="2.5" placeholder="15" oninput="saveMeta('pullup',this.value)">
+      <div class="metric-unit">+kg &middot; Sat top set</div>
+    </div>
+    <div class="metric-card pb">
+      <div class="metric-label">DB bench</div>
+      <input class="metric-input" id="m-bench" type="number" step="1" placeholder="32" oninput="saveMeta('bench',this.value)">
+      <div class="metric-unit">kg per hand &middot; Sat</div>
     </div>
   </div>
 
@@ -282,8 +282,8 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
   <hr class="divider">
 
   <div class="history-wrap">
-    <div class="section-label">11-week progress</div>
-    <div class="history-label"><span>Week 1</span><span>Race &mdash; 28 Nov</span></div>
+    <div class="section-label">12-week progress</div>
+    <div class="history-label"><span>Week 1</span><span>Test week &mdash; 22 Feb</span></div>
     <div class="history-grid" id="historyGrid"></div>
   </div>
 
@@ -301,9 +301,9 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 </div>
 
 <script>
-const START_DATE = new Date("2026-09-14");
-const TOTAL_WEEKS = 11;
-const STORAGE_KEY = "taupo-build-weeks";
+const START_DATE = new Date(2026, 11, 7);
+const TOTAL_WEEKS = 12;
+const STORAGE_KEY = "swim-strength-12wk";  // Taupo build log stays saved under "taupo-build-weeks"
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
@@ -317,66 +317,47 @@ const TYPE_COLORS={
 };
 
 // offsets: 0 Mon, 1 Tue, 2 Wed, 3 Thu, 4 Fri, 5 Sat, 6 Sun
-// Mon/Wed are office days — no training possible. Tue swim, Thu lower, Fri upper, Sat long ride, Sun run.
+// Mon/Wed are office days. Tue swim, Thu lower, Fri swim, Sat upper, Sun rest. 4 sessions/week.
 const WEEKS = [
-  { n:1, focus:"Foundation phase begins. 80km with your first sweet-spot block. Calibration week for the HR/speed numbers above — log everything, targets get tighter from here.",
-    thu:{name:"Lower body strength", focus:"Front squat 4x6 @70kg &middot; RDL 3x8 @50kg &middot; Glute bridge 3x10 @100kg &middot; Split squat 3x10/side @14kg + QL circuit.", duration:"55&ndash;65 min"},
-    fri:{name:"Upper body strength", focus:"Bench 4x6 @30kg &middot; Weighted pull-up 4x6 @15&ndash;17.5kg &middot; Row 3x10 @35kg &middot; Face pull 3x15 @22kg &middot; Tricep 3x12 @22kg.", duration:"55&ndash;65 min"},
-    sat:{name:"Long ride &mdash; 80km", focus:"Z2 steady @115&ndash;134bpm / 22&ndash;25km/h + 2x15min sweet spot @155&ndash;165bpm / 29&ndash;31km/h late in the ride. 50g/hr carbs.", duration:"~3hr30", speedTarget:[22,25]},
-    sun:{name:"Easy run", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km.", duration:"40&ndash;50 min"} },
-  { n:2, focus:"90km with threshold work built into the ride, bumped up from tempo since the standalone Friday session is gone. Watch bench &mdash; it's been drifting down; flag if it keeps sliding.",
-    thu:{name:"Lower body strength", focus:"Front squat 4x6 @70kg &middot; RDL 3x8 @50kg &middot; Glute bridge 3x10 @100kg &middot; Split squat 3x10/side @14kg + QL circuit.", duration:"55&ndash;65 min"},
-    fri:{name:"Upper body strength", focus:"Bench 4x6 @30kg &middot; Weighted pull-up 4x6 @15&ndash;17.5kg &middot; Row 3x10 @35kg &middot; Face pull 3x15 @22kg &middot; Tricep 3x12 @22kg.", duration:"55&ndash;65 min"},
-    sat:{name:"Long ride &mdash; 90km", focus:"Z2 steady @115&ndash;134bpm / 22&ndash;25km/h + 3x12min threshold @160&ndash;173bpm / 30&ndash;32km/h. 55g/hr carbs.", duration:"~3hr45", speedTarget:[23,26]},
-    sun:{name:"Easy run", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km.", duration:"40&ndash;50 min"} },
-  { n:3, focus:"100km with the block's first VO2 opener and a genuine race-pace check at 145&ndash;155bpm / 24km/h. Don't chase the opener past prescribed effort &mdash; you've got 3+ hours after it.",
-    thu:{name:"Lower body strength", focus:"Front squat 4x6 @70kg &middot; RDL 3x8 @50kg &middot; Glute bridge 3x10 @100kg &middot; Split squat 3x10/side @14kg + QL circuit.", duration:"55&ndash;65 min"},
-    fri:{name:"Upper body strength", focus:"Bench 4x6 @30kg &middot; Weighted pull-up 4x6 @15&ndash;17.5kg &middot; Row 3x10 @35kg &middot; Face pull 3x15 @22kg &middot; Tricep 3x12 @22kg.", duration:"55&ndash;65 min"},
-    sat:{name:"Long ride &mdash; 100km", focus:"4x3min VO2 opener @174+bpm (feel, all-out) while fresh + Z2 steady + 20min race-pace finish @145&ndash;155bpm, target 24km/h &mdash; first live race-pace check. 60g/hr carbs.", duration:"~4hr15", speedTarget:[23,26]},
-    sun:{name:"Easy run", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km.", duration:"40&ndash;50 min"} },
-  { n:4, focus:"Cutback week &mdash; easy across the board. This is where the last 3 weeks' adaptation actually lands, not a week to push through.",
-    thu:{name:"Lower body strength", focus:"Front squat 3x5 @80kg &middot; RDL 3x6 @55kg &middot; Glute bridge 3x8 @110kg &middot; Split squat 2x10/side @15kg.", duration:"50&ndash;60 min"},
-    fri:{name:"Upper body strength", focus:"Bench 3x5 @34kg &middot; Weighted pull-up 3x5 @20kg &middot; Row 3x8 @38kg &middot; Accessories 2x12 maintenance.", duration:"50&ndash;60 min"},
-    sat:{name:"Cutback ride &mdash; 65km", focus:"Easy Z1&ndash;2 @&lt;134bpm / &lt;25km/h, cadence drills only. Carbs as needed.", duration:"~2hr45", speedTarget:[20,25]},
-    sun:{name:"Easy run + strides", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km, + 6x20sec strides at the end.", duration:"40&ndash;50 min"} },
-  { n:5, focus:"Build phase. 110km with hill repeats &mdash; go by HR/RPE here, not speed, gradient makes speed meaningless.",
-    thu:{name:"Lower body strength", focus:"Front squat 3x5 @80kg &middot; RDL 3x6 @55kg &middot; Glute bridge 3x8 @110kg &middot; Split squat 2x10/side @15kg.", duration:"50&ndash;60 min"},
-    fri:{name:"Upper body strength", focus:"Bench 3x5 @34kg &middot; Weighted pull-up 3x5 @20kg &middot; Row 3x8 @38kg &middot; Accessories 2x12 maintenance.", duration:"50&ndash;60 min"},
-    sat:{name:"Long ride &mdash; 110km", focus:"Z2 steady + hill repeat block: 6x3min hard seated climbing @155&ndash;173bpm (HR/RPE, not km/h). 65g/hr carbs.", duration:"~4hr45", speedTarget:[20,24]},
-    sun:{name:"Easy run + strides", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km, + 6x20sec strides at the end.", duration:"40&ndash;50 min"} },
-  { n:6, focus:"120km plus a brick run off the bike &mdash; practising the run-off-bike transition ahead of race day.",
-    thu:{name:"Lower body strength", focus:"Front squat 3x5 @80kg &middot; RDL 3x6 @55kg &middot; Glute bridge 3x8 @110kg &middot; Split squat 2x10/side @15kg.", duration:"50&ndash;60 min"},
-    fri:{name:"Upper body strength", focus:"Bench 3x5 @34kg &middot; Weighted pull-up 3x5 @20kg &middot; Row 3x8 @38kg &middot; Accessories 2x12 maintenance.", duration:"50&ndash;60 min"},
-    sat:{name:"Long ride &mdash; 120km", focus:"Z2 steady @115&ndash;134bpm / 22&ndash;25km/h + brick: 20min easy run off the bike. 70g/hr carbs.", duration:"~5hr", speedTarget:[22,25]},
-    sun:{name:"Easy run + strides", focus:"40&ndash;50min easy Z2 @115&ndash;134bpm, 6:00&ndash;6:30/km, + 6x20sec strides at the end.", duration:"40&ndash;50 min"} },
-  { n:7, focus:"Second cutback. Easy + bike handling. Legs and mind fresh going into peak phase.",
-    thu:{name:"Lower body strength", focus:"Front squat 2x5 top @85kg then 1x5 back-off @70kg &middot; RDL 2x6 @50kg &middot; Glute bridge 2x10 @100kg &middot; QL circuit priority.", duration:"45&ndash;55 min"},
-    fri:{name:"Upper body strength", focus:"Bench 2x5 @36kg &middot; Weighted pull-up 2x5 @20&ndash;22.5kg &middot; Row/accessories 1&ndash;2x10 maintenance only.", duration:"45&ndash;55 min"},
-    sat:{name:"Cutback ride &mdash; 85km", focus:"Easy + bike handling/technique, HR capped @134bpm.", duration:"~3hr40", speedTarget:[20,25]},
-    sun:{name:"Threshold run", focus:"20min warm-up (6:00/km) + 3x8min @155&ndash;173bpm / 5:00&ndash;5:15/km + 15min easy.", duration:"~55 min"} },
-  { n:8, focus:"Peak week &mdash; 140km dress rehearsal. Full race nutrition, kit, and pacing test. This ride tells you whether 6:30 is realistic or 7:00 is the smarter target.",
-    thu:{name:"Lower body strength", focus:"Front squat 2x5 top @85kg then 1x5 back-off @70kg &middot; RDL 2x6 @50kg &middot; Glute bridge 2x10 @100kg &middot; QL circuit priority. Drop to bodyweight if legs feel heavy going into Saturday.", duration:"45&ndash;55 min"},
-    fri:{name:"Upper body strength", focus:"Bench 2x5 @36kg &middot; Weighted pull-up 2x5 @20&ndash;22.5kg &middot; Row/accessories 1&ndash;2x10 maintenance only.", duration:"45&ndash;55 min"},
-    sat:{name:"Dress rehearsal &mdash; 140km", focus:"Target 24km/h avg for the full 140km, HR capped under 150bpm for the first 100km. Full race nutrition + kit test. 75&ndash;80g/hr carbs.", duration:"~5hr50", speedTarget:[23,25]},
-    sun:{name:"Threshold run", focus:"20min warm-up (6:00/km) + 3x8min @155&ndash;173bpm / 5:00&ndash;5:15/km + 15min easy.", duration:"~55 min"} },
-  { n:9, focus:"100km with race-pace intervals &mdash; the last big quality session before taper.",
-    thu:{name:"Lower body strength", focus:"Front squat 2x5 top @85kg then 1x5 back-off @70kg &middot; RDL 2x6 @50kg &middot; Glute bridge 2x10 @100kg &middot; QL circuit priority.", duration:"45&ndash;55 min"},
-    fri:{name:"Upper body strength", focus:"Bench 2x5 @36kg &middot; Weighted pull-up 2x5 @20&ndash;22.5kg &middot; Row/accessories 1&ndash;2x10 maintenance only.", duration:"45&ndash;55 min"},
-    sat:{name:"Long ride &mdash; 100km", focus:"3x20min @150&ndash;160bpm / 25&ndash;27km/h &mdash; final rehearsal of goal race pace. 70g/hr carbs.", duration:"~4hr15", speedTarget:[25,27]},
-    sun:{name:"Threshold run", focus:"20min warm-up (6:00/km) + 3x8min @155&ndash;173bpm / 5:00&ndash;5:15/km + 15min easy.", duration:"~55 min"} },
-  { n:10, focus:"Taper begins. Shorter across the board, openers keep the legs sharp without adding fatigue.",
-    thu:{name:"Mobility + light activation", focus:"Bodyweight and light band work only. No loaded front squat, RDL, or glute bridge this phase.", duration:"30&ndash;40 min"},
-    fri:{name:"Mobility + light activation", focus:"Bench and pull-ups OK at easy RPE 5&ndash;6 feel-good level &mdash; they don't touch the legs.", duration:"30&ndash;40 min"},
-    sat:{name:"Taper ride &mdash; 60km", focus:"Easy Z2 @22&ndash;25km/h + 3x3min openers @165&ndash;173bpm. Light carbs.", duration:"~2hr30", speedTarget:[22,25]},
-    sun:{name:"Easy run", focus:"20&ndash;30min easy only @&lt;134bpm &mdash; no quality, legs are for the bike now.", duration:"20&ndash;30 min"} },
-  { n:11, focus:"Race week. Tuesday shakeout only, then rest. Round the Lake, Saturday 28 November &mdash; target 24km/h avg, 7:00 finish, HR under 150bpm through 100km.",
-    thu:{name:"Off &mdash; race week", focus:"No loaded lower-body work this close to race day.", duration:""},
-    fri:{name:"Off &mdash; race week", focus:"Easy feel-good movement only if anything.", duration:""},
-    sat:{name:"RACE DAY &mdash; 168km", focus:"Round the Lake. Target 24km/h avg (7:00 finish). HR under 150bpm through 100km, allow drift into Z3/Z4 in the final 30&ndash;40km if legs are good. 70&ndash;80g/hr carbs.", duration:"6&ndash;8 hrs", speedTarget:[21,28]},
-    sun:{name:"Recovery", focus:"You just rode 168km around a lake. Rest.", duration:""} },
+  { n:1, focus:"Foundation block. Leave 2 reps in the tank &mdash; crisp reps, set the baseline. RDL restarts at 40kg to protect the QL.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 singles &middot; Front squat 3x6 @80kg &middot; RDL 3x8 @40kg &middot; Bulgarian split squat 3x10/leg @16kg &middot; Copenhagen plank 3x15s/side &middot; Suitcase carry 3x30m/side @28kg &middot; Calf raise L/R/both 6/6/6 &middot; Ski erg 6 rds @8 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 3x6 @+15kg &middot; A2 DB bench 3x8 @32s &middot; B1 Chest-supported row 3x10 @22s &middot; B2 Landmine press 3x10/side bar+5kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x15 light &middot; Hollow hold 3x30s &middot; Lateral raise 2x15 @8kg &middot; Ski erg 6 rds @8 cal", "duration": "55&ndash;65 min"} },
+  { n:2, focus:"Foundation block. Leave 2 reps in the tank &mdash; crisp reps, set the baseline.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 singles &middot; Front squat 3x6 @82.5kg &middot; RDL 3x8 @50kg &middot; Bulgarian split squat 3x10/leg @16kg &middot; Copenhagen plank 3x15s/side &middot; Suitcase carry 3x30m/side @28kg &middot; Calf raise L/R/both 6/6/6 &middot; Ski erg 6 rds @8 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 3x6 @+17.5kg &middot; A2 DB bench 3x8 @32s &middot; B1 Chest-supported row 3x10 @24s &middot; B2 Landmine press 3x10/side bar+5kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x15 light &middot; Hollow hold 3x30s &middot; Lateral raise 2x15 @8kg &middot; Ski erg 6 rds @8 cal", "duration": "55&ndash;65 min"} },
+  { n:3, focus:"Foundation block. Leave 2 reps in the tank &mdash; crisp reps, set the baseline. Last loading week before the Christmas deload.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 singles &middot; Front squat 3x6 @85kg &middot; RDL 3x8 @60kg &middot; Bulgarian split squat 3x10/leg @18kg &middot; Copenhagen plank 3x15s/side &middot; Suitcase carry 3x30m/side @32kg &middot; Calf raise L/R/both 8/8/8 &middot; Ski erg 6 rds @8 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 3x6 @+20kg &middot; A2 DB bench 3x8 @34s &middot; B1 Chest-supported row 3x10 @24s &middot; B2 Landmine press 3x10/side bar+5kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x15 light &middot; Hollow hold 3x30s &middot; Lateral raise 2x15 @8kg &middot; Ski erg 6 rds @8 cal", "duration": "55&ndash;65 min"} },
+  { n:4, focus:"Deload &mdash; Christmas week. Every exercise, half the sets, ~70% load. This is where the adaptation lands.",
+    thu:{"name": "Lower + core", "focus": "Box jump 5 singles &middot; Front squat 2x6 @60kg &middot; RDL 2x8 @45kg &middot; Bulgarian split squat 2x10/leg @12kg &middot; Copenhagen plank 2x15s/side &middot; Suitcase carry 2x30m/side @24kg &middot; Calf raise L/R/both 6/6/6 &middot; Ski erg 4 rds easy", "duration": "40&ndash;45 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 2x5 @+10kg &middot; A2 DB bench 2x8 @24s &middot; B1 Chest-supported row 2x10 @18s &middot; B2 Landmine press 2x10/side bar only &middot; C1 Straight-arm pulldown 2x12 &middot; C2 Cable external rotation 2x15 light &middot; Hollow hold 2x30s &middot; Lateral raise 1x15 @8kg &middot; Ski erg 4 rds easy", "duration": "40&ndash;45 min"} },
+  { n:5, focus:"Strength block. Fewer reps, heavier. Pre-commit to the loads before you start &mdash; no chasing.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 singles, higher box &middot; Front squat 4x5 @87.5kg &middot; RDL 4x6 @65kg &middot; Bulgarian split squat 3x8/leg @20kg &middot; Copenhagen plank 3x20s/side &middot; Suitcase carry 3x30m/side @32kg &middot; Calf raise L/R/both 10/10/10 +8kg &middot; Ski erg 7 rds @8&ndash;9 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 4x5 @+20kg &middot; A2 DB bench 4x6 @34s &middot; B1 Chest-supported row 4x8 @26s &middot; B2 Landmine press 3x8/side +10kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x12&ndash;15 &middot; Hollow hold 3x40s &middot; Lateral raise 3x12 @10kg &middot; Ski erg 7 rds @8&ndash;9 cal", "duration": "55&ndash;65 min"} },
+  { n:6, focus:"Strength block. Fewer reps, heavier. Pre-commit to the loads before you start &mdash; no chasing.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 singles, higher box &middot; Front squat 4x5 @90kg &middot; RDL 4x6 @72.5kg &middot; Bulgarian split squat 3x8/leg @20kg &middot; Copenhagen plank 3x20s/side &middot; Suitcase carry 3x30m/side @32kg &middot; Calf raise L/R/both 10/10/10 +8kg &middot; Ski erg 7 rds @8&ndash;9 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 4x5 @+22.5kg &middot; A2 DB bench 4x6 @34s &middot; B1 Chest-supported row 4x8 @28s &middot; B2 Landmine press 3x8/side +10kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x12&ndash;15 &middot; Hollow hold 3x40s &middot; Lateral raise 3x12 @10kg &middot; Ski erg 7 rds @8&ndash;9 cal", "duration": "55&ndash;65 min"} },
+  { n:7, focus:"Strength block. Fewer reps, heavier. Pre-commit to the loads before you start &mdash; no chasing.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 singles, higher box &middot; Front squat 4x5 @92.5kg &middot; RDL 4x6 @80kg &middot; Bulgarian split squat 3x8/leg @22kg &middot; Copenhagen plank 3x20s/side &middot; Suitcase carry 3x30m/side @36kg &middot; Calf raise L/R/both 10/10/10 +8kg &middot; Ski erg 7 rds @8&ndash;9 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 4x5 @+25kg &middot; A2 DB bench 4x6 @36s &middot; B1 Chest-supported row 4x8 @28s &middot; B2 Landmine press 3x8/side +10kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x12&ndash;15 &middot; Hollow hold 3x40s &middot; Lateral raise 3x12 @10kg &middot; Ski erg 7 rds @8&ndash;9 cal", "duration": "55&ndash;65 min"} },
+  { n:8, focus:"Deload. Every exercise, half the sets, ~70% load. Legs and shoulders fresh for the heavy block.",
+    thu:{"name": "Lower + core", "focus": "Box jump 5 singles &middot; Front squat 2x5 @65kg &middot; RDL 2x6 @55kg &middot; Bulgarian split squat 2x8/leg @16kg &middot; Copenhagen plank 2x20s/side &middot; Suitcase carry 2x30m/side @28kg &middot; Calf raise L/R/both 8/8/8 BW &middot; Ski erg 4 rds easy", "duration": "40&ndash;45 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 3x3 @+15kg &middot; A2 DB bench 2x6 @26s &middot; B1 Chest-supported row 2x8 @20s &middot; B2 Landmine press 2x8/side bar+5kg &middot; C1 Straight-arm pulldown 2x12 &middot; C2 Cable external rotation 2x15 light &middot; Hollow hold 2x40s &middot; Lateral raise 1x12 @10kg &middot; Ski erg 4 rds easy", "duration": "40&ndash;45 min"} },
+  { n:9, focus:"Heavy block. Low reps, full rest (2&ndash;3 min on the main lifts). Bar speed matters &mdash; stop a set if it grinds.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 broad jumps &middot; Front squat 5x3 @95kg &middot; RDL 4x5 @85kg &middot; Bulgarian split squat 3x6/leg @24kg &middot; Copenhagen plank 3x30s/side &middot; Suitcase carry 3x30m/side @36kg &middot; Calf raise L/R/both 10/10/10 +12kg &middot; Ski erg 8 rds @9 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 5x3 @+27.5kg &middot; A2 DB bench 4x5 @36s &middot; B1 Chest-supported row 4x6 @30s &middot; B2 Landmine press 3x6/side +15kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x12&ndash;15 &middot; Hollow hold 3x45s &middot; Lateral raise 3x12 @12kg &middot; Ski erg 8 rds @9 cal", "duration": "55&ndash;65 min"} },
+  { n:10, focus:"Heavy block. Low reps, full rest (2&ndash;3 min on the main lifts). Bar speed matters &mdash; stop a set if it grinds.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 broad jumps &middot; Front squat 5x3 @97.5kg &middot; RDL 4x5 @90kg &middot; Bulgarian split squat 3x6/leg @24kg &middot; Copenhagen plank 3x30s/side &middot; Suitcase carry 3x30m/side @36kg &middot; Calf raise L/R/both 10/10/10 +12kg &middot; Ski erg 8 rds @9 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 5x3 @+30kg &middot; A2 DB bench 4x5 @36s &middot; B1 Chest-supported row 4x6 @32s &middot; B2 Landmine press 3x6/side +15kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x12&ndash;15 &middot; Hollow hold 3x45s &middot; Lateral raise 3x12 @12kg &middot; Ski erg 8 rds @9 cal", "duration": "55&ndash;65 min"} },
+  { n:11, focus:"Heavy block. Low reps, full rest (2&ndash;3 min on the main lifts). Bar speed matters &mdash; stop a set if it grinds. Last heavy week before testing.",
+    thu:{"name": "Lower + core", "focus": "Box jump 10 broad jumps &middot; Front squat 5x3 @100kg &middot; RDL 4x5 @95kg &middot; Bulgarian split squat 3x6/leg @26kg &middot; Copenhagen plank 3x30s/side &middot; Suitcase carry 3x30m/side @40kg &middot; Calf raise L/R/both 10/10/10 +12kg &middot; Ski erg 8 rds @9 cal", "duration": "55&ndash;65 min"},
+    sat:{"name": "Upper (pull-focused)", "focus": "A1 Weighted pull-up 5x3 @+32.5kg &middot; A2 DB bench 4x5 @38s &middot; B1 Chest-supported row 4x6 @32s &middot; B2 Landmine press 3x6/side +15kg &middot; C1 Straight-arm pulldown 3x12&ndash;15 &middot; C2 Cable external rotation 3x12&ndash;15 &middot; Hollow hold 3x45s &middot; Lateral raise 3x12 @12kg &middot; Ski erg 8 rds @9 cal", "duration": "55&ndash;65 min"} },
+  { n:12, focus:"Test week. Thu: work up to a 3RM front squat (target 105kg). Sat: weighted pull-up 3RM (target +35kg) and DB bench 40s x5. Accessories light.",
+    thu:{"name": "Lower &mdash; TEST", "focus": "Box jump 5 broad jumps &middot; Front squat: work up to 3RM, target 105kg (warm-up 60/75/85/95kg x2&ndash;3) &middot; RDL 3x5 @70kg &middot; Bulgarian split squat 2x8/leg @16kg &middot; Copenhagen plank 2x20s/side &middot; Suitcase carry 2x30m/side @28kg &middot; Skip the ski erg.", "duration": "50&ndash;60 min"},
+    sat:{"name": "Upper &mdash; TEST", "focus": "Weighted pull-up: work up to 3RM, target +35kg &middot; DB bench: 40s x5 (one top set after warm-ups) &middot; Chest-supported row 2x8 @22s &middot; Landmine press 2x8/side +5kg &middot; Straight-arm pulldown 2x12 &middot; External rotation 2x15 &middot; Hollow hold 2x45s &middot; Skip the ski erg.", "duration": "50&ndash;60 min"} }
 ];
-// Tuesday swim is constant every week
-const SWIM = {name:"Pool swim", focus:"6:30am session &mdash; continue current set structure toward race-week taper. Watch the SWOLF trend.", duration:"45&ndash;55 min"};
+// Swims follow coach Andrew's plan (Boost Coaching) every week
+const SWIM = {name:"Pool swim &mdash; Andrew's plan", focus:"Andrew's drills + freestyle for fitness. Log SWOLF.", duration:"~40 min"};
 
 let DATA = {};
 let currentWeek = 1;
@@ -410,6 +391,11 @@ async function loadAll(){
     }
   }
   for(let w=1; w<=TOTAL_WEEKS; w++){ if(!DATA[w]) DATA[w] = {}; }
+  if(!DATA._seeded){
+    Object.assign(DATA[1], {done_3:true, squat:"80", rdl:"40", ski:"8",
+      notes:"Thu 10 Dec: front squat 3x6 @80kg okay. RDL 3x8 @40kg okay. Box jumps 10 singles. Suitcase carry 28kg. Calf raises 6/6/6 (L/R/both). Ski erg 8 cal/30s."});
+    DATA._seeded = true;
+  }
 }
 
 async function saveAll(){
@@ -438,9 +424,9 @@ function getSessionsForWeek(w){
     {offset:1, type:"swim", name:SWIM.name, focus:SWIM.focus, duration:SWIM.duration},
     {offset:2, type:"rest", name:"Off \u2014 office", focus:"", duration:""},
     {offset:3, type:"strength", name:wd.thu.name, focus:wd.thu.focus, duration:wd.thu.duration},
-    {offset:4, type:"upper", name:wd.fri.name, focus:wd.fri.focus, duration:wd.fri.duration},
-    {offset:5, type:"bike", name:wd.sat.name, focus:wd.sat.focus, duration:wd.sat.duration},
-    {offset:6, type:"run", name:wd.sun.name, focus:wd.sun.focus, duration:wd.sun.duration},
+    {offset:4, type:"swim", name:SWIM.name, focus:SWIM.focus, duration:SWIM.duration},
+    {offset:5, type:"upper", name:wd.sat.name, focus:wd.sat.focus, duration:wd.sat.duration},
+    {offset:6, type:"rest", name:"Rest", focus:"", duration:""},
   ];
 }
 
@@ -449,7 +435,7 @@ function render(){
   const wd=weekData(w);
   const ws=weekStart(w); const we=new Date(ws); we.setDate(we.getDate()+6);
   document.getElementById("weekNum").textContent="WEEK "+w+" OF "+TOTAL_WEEKS;
-  document.getElementById("weekDates").textContent=fmt(ws)+" \u2013 "+fmt(we)+" 2026";
+  document.getElementById("weekDates").textContent=fmt(ws)+" "+ws.getFullYear()+" \u2013 "+fmt(we)+" "+we.getFullYear();
   document.getElementById("prevBtn").disabled = w<=1;
   document.getElementById("nextBtn").disabled = w>=TOTAL_WEEKS;
   const pct=Math.round(((w-1)/TOTAL_WEEKS)*100);
@@ -492,7 +478,7 @@ function render(){
     list.appendChild(card);
   });
 
-  ["swolf","km","time","squat","press"].forEach(k=>{
+  ["swolf","ski","squat","rdl","pullup","bench"].forEach(k=>{
     const el=document.getElementById("m-"+k);
     if(el) el.value = data[k]||"";
   });
@@ -501,8 +487,6 @@ function render(){
     btn.className="ql-btn"+(data.ql===l?" "+l:"");
   });
   document.getElementById("weekNotes").value = data.notes||"";
-  document.getElementById("m-speed-target").textContent = "target "+wd.sat.speedTarget[0]+"\u2013"+wd.sat.speedTarget[1]+"km/h";
-  calcSpeed();
   renderHistory();
 }
 
@@ -579,22 +563,22 @@ function csvEscape(v){
   return v;
 }
 function exportData(){
-  const headers=["Week","Start Date","End Date","Tue Swim Done","Thu Lower Done","Fri Upper Done","Sat Ride Done","Sun Run Done","QL Status","Swolf","Ride km","Ride Time","Front Squat (kg)","Bench (kg)","Week Notes"];
+  const headers=["Week","Start Date","End Date","Tue Swim Done","Thu Lower Done","Fri Swim Done","Sat Upper Done","QL Status","Swolf","Ski Erg (cal/30s)","Front Squat (kg)","RDL (kg)","Weighted Pull-up (+kg)","DB Bench (kg/hand)","Week Notes"];
   const rows=[headers];
   for(let w=1; w<=TOTAL_WEEKS; w++){
     const data=DATA[w]||{};
     const ws=weekStart(w); const we=new Date(ws); we.setDate(we.getDate()+6);
     rows.push([
-      w, fmt(ws)+" 2026", fmt(we)+" 2026",
-      data["done_1"]?"Yes":"No", data["done_3"]?"Yes":"No", data["done_4"]?"Yes":"No", data["done_5"]?"Yes":"No", data["done_6"]?"Yes":"No",
-      data.ql||"", data.swolf||"", data.km||"", data.time||"", data.squat||"", data.press||"", data.notes||""
+      w, fmt(ws)+" "+ws.getFullYear(), fmt(we)+" "+we.getFullYear(),
+      data["done_1"]?"Yes":"No", data["done_3"]?"Yes":"No", data["done_4"]?"Yes":"No", data["done_5"]?"Yes":"No",
+      data.ql||"", data.swolf||"", data.ski||"", data.squat||"", data.rdl||"", data.pullup||"", data.bench||"", data.notes||""
     ]);
   }
   const csv=rows.map(r=>r.map(csvEscape).join(",")).join("\r\n");
   const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
-  a.href=url; a.download="aaron-bell-taupo-build-log-"+new Date().toISOString().slice(0,10)+".csv";
+  a.href=url; a.download="aaron-bell-swim-strength-log-"+new Date().toISOString().slice(0,10)+".csv";
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
