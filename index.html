@@ -171,6 +171,32 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 .wc-item strong{color:var(--text);font-weight:500;}
 .wc-note{font-size:10px;color:var(--muted);border-left:2px solid var(--red);padding-left:8px;margin-top:8px;line-height:1.6;font-style:italic;}
 
+
+/* EXERCISE LOG */
+.ex-list{margin-top:8px;display:flex;flex-direction:column;gap:6px;cursor:default;}
+.ex-row{background:var(--surface2);border:0.5px solid var(--border);padding:8px 10px;}
+.ex-name{font-size:12px;color:var(--text);line-height:1.4;margin-bottom:6px;}
+.ex-ctrl{display:flex;gap:6px;}
+.ex-input{flex:1;min-width:0;background:var(--bg);border:0.5px solid var(--border2);color:var(--text);padding:8px;font-size:14px;font-family:inherit;}
+.ex-input:focus{outline:none;border-color:var(--strength);}
+.ex-rest{background:none;border:0.5px solid var(--border2);color:var(--muted);padding:0 10px;font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap;}
+.ex-rest:active{border-color:var(--swim);color:var(--swim);}
+/* TIMER */
+.timer-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0d0d0c;border-top:2px solid var(--swim);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;}
+.timer-bar.show{display:block;}
+.timer-bar.go{border-top-color:var(--strength);}
+.timer-bar.work{border-top-color:var(--red);}
+.timer-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.timer-info{flex:1;}
+.timer-label{font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+.timer-time{font-family:"Barlow Condensed",sans-serif;font-size:44px;font-weight:700;line-height:1;color:var(--text);font-variant-numeric:tabular-nums;}
+.timer-btn{background:var(--surface2);border:0.5px solid var(--border2);color:var(--text);min-width:48px;height:44px;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.timer-quick{display:flex;gap:6px;margin-bottom:8px;}
+.timer-quick .timer-btn{flex:1;height:36px;font-size:12px;color:var(--muted);}
+.timer-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;background:var(--swim);color:#fff;border:none;border-radius:28px;padding:12px 18px;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 4px 16px rgba(0,0,0,0.5);cursor:pointer;}
+.timer-fab.hide{display:none;}
+.app{padding-bottom:140px;}
+
 @media (max-width:400px){ .hero-name{font-size:44px;} }
 </style>
 </head>
@@ -300,6 +326,27 @@ body{background:var(--bg);color:var(--text);font-family:"DM Mono",monospace;min-
 
 </div>
 
+<button class="timer-fab" id="timerFab" onclick="openTimer()">&#9201; Rest timer</button>
+<div class="timer-bar" id="timerBar">
+  <div class="timer-inner" style="display:block">
+    <div class="timer-quick">
+      <button class="timer-btn" onclick="startRest(60)">1:00</button>
+      <button class="timer-btn" onclick="startRest(90)">1:30</button>
+      <button class="timer-btn" onclick="startRest(120)">2:00</button>
+      <button class="timer-btn" onclick="startRest(180)">3:00</button>
+    </div>
+    <div class="timer-inner">
+      <div class="timer-info">
+        <div class="timer-label" id="timerLabel">Rest</div>
+        <div class="timer-time" id="timerTime">0:00</div>
+      </div>
+      <button class="timer-btn" onclick="adjustTimer(-15)">&minus;15</button>
+      <button class="timer-btn" onclick="adjustTimer(15)">+15</button>
+      <button class="timer-btn" onclick="stopTimer()">&#10005;</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const START_DATE = new Date(2026, 11, 7);
 const TOTAL_WEEKS = 12;
@@ -391,6 +438,10 @@ async function loadAll(){
     }
   }
   for(let w=1; w<=TOTAL_WEEKS; w++){ if(!DATA[w]) DATA[w] = {}; }
+  if(!DATA._seeded2){
+    Object.assign(DATA[1], {ex_3_0:"10 singles", ex_3_1:"80kg 3x6 okay", ex_3_2:"40kg 3x8 okay", ex_3_5:"28kg", ex_3_6:"6/6/6", ex_3_7:"Ski erg, 8 cal/30s"});
+    DATA._seeded2 = true;
+  }
   if(!DATA._seeded){
     Object.assign(DATA[1], {done_3:true, squat:"80", rdl:"40", ski:"8",
       notes:"Thu 10 Dec: front squat 3x6 @80kg okay. RDL 3x8 @40kg okay. Box jumps 10 singles. Suitcase carry 28kg. Calf raises 6/6/6 (L/R/both). Ski erg 8 cal/30s."});
@@ -466,7 +517,7 @@ function render(){
           <span class="session-name">${s.name}</span>
           ${today?'<span class="today-tag">Today</span>':""}
         </div>
-        ${!isRest?`<div class="session-focus-text">${s.focus}</div>`:""}
+        ${isRest?"":(s.type==="strength"||s.type==="upper")?exerciseListHtml(s.focus, s.offset, data):`<div class="session-focus-text">${s.focus}</div>`}
         ${s.duration?`<div class="session-duration">${s.duration}</div>`:""}
         ${hasWC?`<div class="wc-toggle">
           <button class="wc-btn warmup" onclick="event.stopPropagation();toggleWC('${s.type}','warmup',this)">&#9650; Warm-up</button>
@@ -563,7 +614,7 @@ function csvEscape(v){
   return v;
 }
 function exportData(){
-  const headers=["Week","Start Date","End Date","Tue Swim Done","Thu Lower Done","Fri Swim Done","Sat Upper Done","QL Status","Swolf","Ski Erg (cal/30s)","Front Squat (kg)","RDL (kg)","Weighted Pull-up (+kg)","DB Bench (kg/hand)","Week Notes"];
+  const headers=["Week","Start Date","End Date","Tue Swim Done","Thu Lower Done","Fri Swim Done","Sat Upper Done","QL Status","Swolf","Ski Erg (cal/30s)","Front Squat (kg)","RDL (kg)","Weighted Pull-up (+kg)","DB Bench (kg/hand)","Thu Lower Log","Sat Upper Log","Week Notes"];
   const rows=[headers];
   for(let w=1; w<=TOTAL_WEEKS; w++){
     const data=DATA[w]||{};
@@ -571,7 +622,7 @@ function exportData(){
     rows.push([
       w, fmt(ws)+" "+ws.getFullYear(), fmt(we)+" "+we.getFullYear(),
       data["done_1"]?"Yes":"No", data["done_3"]?"Yes":"No", data["done_4"]?"Yes":"No", data["done_5"]?"Yes":"No",
-      data.ql||"", data.swolf||"", data.ski||"", data.squat||"", data.rdl||"", data.pullup||"", data.bench||"", data.notes||""
+      data.ql||"", data.swolf||"", data.ski||"", data.squat||"", data.rdl||"", data.pullup||"", data.bench||"", exLogText(w,3), exLogText(w,5), data.notes||""
     ]);
   }
   const csv=rows.map(r=>r.map(csvEscape).join(",")).join("\r\n");
@@ -693,6 +744,116 @@ const WC_PROTOCOLS = {
     ], note: `QL check every run: did the left side feel different to the right during the run? Any asymmetry in your gait = flag amber in the dashboard and reduce next run by 20%.` },
   },
 };
+
+// ---------- EXERCISE LOG ----------
+function restFor(item){
+  if(/Ski erg/i.test(item)) return null;
+  if(/Front squat|RDL|Weighted pull-up/i.test(item)) return currentWeek>=9 ? 180 : 150;
+  if(/DB bench/i.test(item)) return 120;
+  if(/Box jump|broad jump/i.test(item)) return 60;
+  return 75;
+}
+function fmtSecs(t){t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");}
+function escAttr(v){return String(v||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
+function exerciseListHtml(focus, off, data){
+  const items = focus.split(" &middot; ");
+  const rows = items.map((it,i)=>{
+    const val = data["ex_"+off+"_"+i]||"";
+    let btn;
+    if(/Ski erg/i.test(it)){
+      const m = it.match(/(\d+)\s*rds/);
+      btn = m ? `<button class="ex-rest" onclick="startIntervals(${m[1]})">&#9654; ${m[1]}x 30/30</button>` : "";
+    } else {
+      const r = restFor(it);
+      btn = `<button class="ex-rest" onclick="startRest(${r})">&#9201; ${fmtSecs(r)}</button>`;
+    }
+    return `<div class="ex-row"><div class="ex-name">${it}</div><div class="ex-ctrl"><input class="ex-input" value="${escAttr(val)}" placeholder="kg · reps" oninput="saveEx(${off},${i},this.value)">${btn}</div></div>`;
+  }).join("");
+  return `<div class="ex-list" onclick="event.stopPropagation()">${rows}</div>`;
+}
+function saveEx(off,i,v){
+  const data=DATA[currentWeek]||(DATA[currentWeek]={});
+  data["ex_"+off+"_"+i]=v;
+  saveAll();
+}
+function exLogText(w, off){
+  const data=DATA[w]||{}; const wd=weekData(w);
+  const focus = off===3 ? wd.thu.focus : wd.sat.focus;
+  return focus.split(" &middot; ").map((it,i)=>data["ex_"+off+"_"+i]?(it.replace(/&[a-z]+;/g,"-")+" = "+data["ex_"+off+"_"+i]):null).filter(Boolean).join(" | ");
+}
+
+// ---------- TIMER ----------
+const T = {mode:null, end:0, rounds:0, round:0, phase:"", iv:null, ctx:null};
+function audio(){
+  try{
+    if(!T.ctx) T.ctx = new (window.AudioContext||window.webkitAudioContext)();
+    if(T.ctx.state==="suspended") T.ctx.resume();
+  }catch(e){}
+}
+function beep(freq, ms){
+  try{
+    if(!T.ctx) return;
+    const o=T.ctx.createOscillator(), g=T.ctx.createGain();
+    o.frequency.value=freq; o.connect(g); g.connect(T.ctx.destination);
+    g.gain.setValueAtTime(0.25, T.ctx.currentTime);
+    o.start(); o.stop(T.ctx.currentTime+ms/1000);
+  }catch(e){}
+}
+function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function showBar(cls){
+  const b=document.getElementById("timerBar");
+  b.className="timer-bar show"+(cls?" "+cls:"");
+  document.getElementById("timerFab").classList.add("hide");
+}
+function openTimer(){ audio(); showBar(""); if(!T.mode){ document.getElementById("timerLabel").textContent="Pick a rest"; document.getElementById("timerTime").textContent="0:00"; } }
+function startRest(sec){
+  audio();
+  T.mode="rest"; T.end=Date.now()+sec*1000; T.warned=false;
+  showBar(""); runTick();
+}
+function startIntervals(n){
+  audio();
+  T.mode="int"; T.rounds=n; T.round=1; T.phase="work"; T.end=Date.now()+30000; T.warned=false;
+  beep(880,250); showBar("work"); runTick();
+}
+function adjustTimer(d){ if(T.mode){ T.end+=d*1000; tick(); } }
+function stopTimer(){
+  clearInterval(T.iv); T.iv=null; T.mode=null;
+  document.getElementById("timerBar").className="timer-bar";
+  document.getElementById("timerFab").classList.remove("hide");
+}
+function runTick(){ clearInterval(T.iv); tick(); T.iv=setInterval(tick,200); }
+function tick(){
+  if(!T.mode) return;
+  const lab=document.getElementById("timerLabel"), tm=document.getElementById("timerTime");
+  let left=(T.end-Date.now())/1000;
+  if(T.mode==="rest"){
+    if(left<=3 && left>0 && !T.warned){ T.warned=true; beep(660,120); }
+    if(left<=0){
+      beep(990,500); buzz([300,100,300]);
+      T.mode="done"; lab.textContent="Rest over"; tm.textContent="GO";
+      showBar("go"); clearInterval(T.iv);
+      setTimeout(()=>{ if(T.mode==="done") stopTimer(); }, 4000);
+      return;
+    }
+    lab.textContent="Rest"; tm.textContent=fmtSecs(left);
+    return;
+  }
+  if(T.mode==="int"){
+    while(left<=0){
+      if(T.phase==="work"){ T.phase="easy"; T.end+=30000; beep(520,300); buzz(200); }
+      else { T.round++; if(T.round>T.rounds){ beep(990,600); buzz([300,100,300]); T.mode="done"; lab.textContent="Finisher done"; tm.textContent="DONE"; showBar("go"); clearInterval(T.iv); setTimeout(()=>{ if(T.mode==="done") stopTimer(); },4000); return; }
+             T.phase="work"; T.end+=30000; beep(880,250); buzz(200); }
+      T.warned=false;
+      left=(T.end-Date.now())/1000;
+    }
+    if(left<=3 && !T.warned){ T.warned=true; beep(660,100); }
+    showBar(T.phase==="work"?"work":"");
+    lab.textContent=(T.phase==="work"?"HARD":"Easy")+" · round "+T.round+" of "+T.rounds;
+    tm.textContent=fmtSecs(left);
+  }
+}
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) tick(); });
 
 async function init(){
   await loadAll();
